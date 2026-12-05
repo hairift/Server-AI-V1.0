@@ -1,0 +1,29 @@
+// ResponsTipe
+export interface VoicePrint {
+  id: string
+  audioId: string
+  sourceName: string
+  introduce: string
+  createDate: string
+}
+
+// Tipe
+export interface ChatHistory {
+  content: string
+  audioId: string
+}
+
+// BuatDataTipe
+export interface CreateSpeakerData {
+  agentId: string
+  audioId: string
+  sourceName: string
+  introduce: string
+}
+
+// ResponsTipe
+export interface ApiResponse<T = any> {
+  code: number
+  msg: string
+  data: T
+}

@@ -1,0 +1,83 @@
+MRGREAT SERVER (SERVER-AI-V1.0) — PEMBERITAHUAN KOMPONEN PIHAK KETIGA
+======================================================================
+
+MrGreat Server (Server-AI-V1.0) adalah perangkat lunak kepemilikan (proprietary)
+milik Universitas Catur Insan Cendekia (UCIC) yang dikembangkan oleh
+Muhammad Arif Triyana. Lihat berkas LICENSE.
+
+Perangkat Lunak ini memuat dan/atau dibangun di atas komponen pihak ketiga
+berikut. Setiap komponen tetap tunduk pada lisensi aslinya masing-masing,
+dan lisensi tersebut tidak dibatalkan oleh lisensi MrGreat Server.
+
+
+A. ARSITEKTUR SERVER & MESIN AI INTI
+------------------------------------
+
+1. xiaozhi-esp32-server
+   Sumber   : https://github.com/xinnan-tech/xiaozhi-esp32-server
+   Lisensi  : MIT License
+   Peran    : Basis arsitektur server WebSocket/OTA/MCP, manajemen konsol,
+              dan pipeline streaming audio ESP32.
+
+2. sherpa-onnx
+   Sumber   : https://github.com/k2-fsa/sherpa-onnx
+   Lisensi  : Apache License 2.0
+   Peran    : Pengenalan suara (ASR) dan pengenalan pembicara (voiceprint) offline.
+
+3. Silero VAD
+   Sumber   : https://github.com/snakers4/silero-vad
+   Lisensi  : MIT License
+   Peran    : Deteksi aktivitas suara (Voice Activity Detection) latensi rendah.
+
+4. Opus (opuslib / libopus)
+   Sumber   : https://opus-codec.org/
+   Lisensi  : BSD 3-Clause License
+   Peran    : Codec kompresi audio real-time untuk komunikasi perangkat ESP32.
+
+
+B. ANTARMUKA WEB & BACKEND MANAJEMEN
+------------------------------------
+
+5. Vue.js, Vue Router, Vuex, Vue I18n
+   Lisensi  : MIT License
+
+6. Element UI
+   Lisensi  : MIT License
+
+7. Spring Boot, MyBatis-Plus, Liquibase, Sa-Token (manager-api)
+   Lisensi  : Apache License 2.0
+
+
+C. PENYEDIA & MODEL AI
+----------------------
+
+8. Edge-TTS (Microsoft Edge Read Aloud)
+   Lisensi  : MIT / LGPL sesuai pustaka klien
+
+9. Supertonic TTS / Model Lokal (Ollama, vLLM, LM Studio, Piper, F5-TTS)
+   Lisensi  : Sesuai ketentuan masing-masing pemilik model/proyek
+
+10. Penyedia API Eksternal (Ptero AI, OpenRouter, Groq, NVIDIA NIM,
+    Google Gemini, OpenAI, Anthropic Claude, ElevenLabs, Deepgram)
+    Lisensi : Sesuai Terms of Service masing-masing penyedia.
+
+
+D. DATA & ASET KAMPUS UCIC
+--------------------------
+
+11. Basis Pengetahuan Kampus UCIC (`ucic_dataset.json`)
+    Pemilik : Universitas Catur Insan Cendekia (UCIC)
+    Lisensi : Kepemilikan UCIC.
+
+12. Aset Maskot MrGreat, Foto Profil Pencipta & Logo UCIC
+    Pemilik : Universitas Catur Insan Cendekia (UCIC) / Muhammad Arif Triyana
+    Lisensi : Kepemilikan UCIC.
+
+13. Rekaman Suara Sistem Berbahasa Indonesia (`config/assets/*.wav`)
+    Pemilik : Universitas Catur Insan Cendekia (UCIC) / Muhammad Arif Triyana
+    Lisensi : Kepemilikan UCIC.
+
+
+Jika Anda menemukan ketidaksesuaian atribusi, mohon hubungi pemegang hak
+melalui repositori https://github.com/hairift/Server-AI-V1.0 agar dapat
+segera diperbaiki.

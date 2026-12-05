@@ -1,0 +1,27 @@
+# mrgreat-server, File Konfigurasi, Berkas, Berkas
+# manager-apiAmbilKonfigurasi, Silakan : 
+# Silakan Berkasmrgreat-server/dataDirektori, dataDirektori, Silakan Buat, Berkas.config.yaml
+# dataDirektori.config.yamlBerkas, Silakan Hapus
+# Mulaimanager-apimanager-web, Daftar, Daftar
+# , [Parameter], [server.secret], Parameter, , server.secret
+# dataDirektori.config.yamlBerkas, Ubahmanager-api.secretserver.secret
+server:
+  ip: 0.0.0.0
+  port: 8000
+ # httpPort, 
+  http_port: 8003
+ # Alamat
+ # PerangkatKirimAlamat
+ # Default, Alamat, Mulai, Alamat
+ # docker(ssl, ), 
+ # docker, vision_explainAlamat
+ # , vision_explainAlamat
+ vision_explain: http://ip:Port/mcp/vision/explain
+manager-api:
+ # manager-apiAlamat, ip
+ # docker, Silakan http://mrgreat-server-web:8002/xiaozhi
+  url: http://127.0.0.1:8002/xiaozhi
+ # manager-apitoken, server.secret
+ secret: server.secret
+# DefaultTemplateBerkas
+prompt_template: agent-base-prompt.txt

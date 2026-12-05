@@ -1,0 +1,92 @@
+# Docker
+
+version: '3'
+services:
+ # Server
+  mrgreat-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/mrgreat-server:server_latest
+    container_name: mrgreat-server
+    depends_on:
+      - mrgreat-server-db
+      - mrgreat-server-redis
+    restart: always
+    networks:
+      - default
+    ports:
+ # ws
+      - "8000:8000"
+ # httpPort, 
+      - "8003:8003"
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+ # File KonfigurasiDirektori
+      - ./data:/opt/mrgreat-server/data
+ # Berkas, 
+      - ./models/SenseVoiceSmall/model.pt:/opt/mrgreat-server/models/SenseVoiceSmall/model.pt
+
+ # manager-apimanager-web
+  mrgreat-server-web:
+    image: ghcr.nju.edu.cn/xinnan-tech/mrgreat-server:web_latest
+    container_name: mrgreat-server-web
+    restart: always
+    networks:
+      - default
+    depends_on:
+      mrgreat-server-db:
+        condition: service_healthy
+      mrgreat-server-redis:
+        condition: service_healthy
+    ports:
+ # Konsol Web MrGreat
+      - "8002:8002"
+    environment:
+      - TZ=Asia/Shanghai
+      - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://mrgreat-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&connectTimeout=30000&socketTimeout=30000&autoReconnect=true&failOverReadOnly=false&maxReconnects=10
+      - SPRING_DATASOURCE_DRUID_USERNAME=root
+      - SPRING_DATASOURCE_DRUID_PASSWORD=123456
+      - SPRING_DATA_REDIS_HOST=mrgreat-server-redis
+      - SPRING_DATA_REDIS_PASSWORD=
+      - SPRING_DATA_REDIS_PORT=6379
+    volumes:
+ # File KonfigurasiDirektori
+      - ./uploadfile:/uploadfile
+ # Data
+  mrgreat-server-db:
+    image: mysql:latest
+    container_name: mrgreat-server-db
+    healthcheck:
+      test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
+      timeout: 45s
+      interval: 10s
+      retries: 10
+    restart: always
+    networks:
+      - default
+    expose:
+      - 3306
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=xiaozhi_esp32_server
+      - MYSQL_INITDB_ARGS="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci"
+ # redis
+  mrgreat-server-redis:
+    image: redis:8.0
+    expose:
+      - 6379
+    container_name: mrgreat-server-redis
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - default
+networks:
+  default:

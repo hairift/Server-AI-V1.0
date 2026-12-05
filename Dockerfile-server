@@ -1,0 +1,11 @@
+# Image produksi MrGreat Server (hanya berisi kode aplikasi)
+FROM python:3.11-slim
+
+WORKDIR /opt/mrgreat-server
+COPY main/mrgreat-server/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY main/mrgreat-server .
+
+# Jalankan aplikasi server
+CMD ["python", "app.py"]

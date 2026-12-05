@@ -1,0 +1,51 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: mrgreat-ucic (custom) · v2.0.0 */
+/* Critique: Crafted UCIC Navy & Scholarly Gold system replacing stock Element UI cyan/purple defaults; tabular numerals, instant focus-visible, zero generic glow. */
+
+:root {
+  /* Core Surfaces */
+  --color-paper: #F6F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EEF1F6;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Ink & Contrast (WCAG AA >= 4.5:1) */
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-ink-inverse: #FFFFFF;
+
+  /* Brand Identity: Universitas Catur Insan Cendekia (UCIC) */
+  --color-brand: #0B3B78;
+  --color-brand-hover: #082D5C;
+  --color-brand-soft: #E8F0FB;
+  --color-accent: #D99B26;
+  --color-accent-soft: #FEF6E6;
+
+  /* Borders & Dividers */
+  --color-border: #DCE2EC;
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic Status */
+  --color-success: #047857;
+  --color-success-soft: #ECFDF5;
+  --color-warning: #B45309;
+  --color-warning-soft: #FFFBEB;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

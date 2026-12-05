@@ -1,0 +1,533 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroupFace",
+ "Name": " X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroupFace",
+ "Name": " Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroupFace",
+ "Name": " Z"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "ParamGroupFace",
+ "Name": ""
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroupEyes",
+ "Name": " "
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroupEyes",
+ "Name": " "
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroupEyes",
+ "Name": " "
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroupEyes",
+ "Name": " "
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroupEyeballs",
+ "Name": " X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroupEyeballs",
+ "Name": " Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "ParamGroupBrows",
+ "Name": " "
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroupMouth",
+ "Name": " "
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroupMouth",
+ "Name": " "
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroupBody",
+ "Name": " X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroupBody",
+ "Name": " Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroupBody",
+ "Name": " Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroupBody",
+ "Name": ""
+		},
+		{
+			"Id": "ParamShoulder",
+			"GroupId": "ParamGroupBody",
+ "Name": ""
+		},
+		{
+			"Id": "ParamLeg",
+			"GroupId": "ParamGroupBody",
+ "Name": ""
+		},
+		{
+			"Id": "ParamArmLA",
+			"GroupId": "ParamGroupArms",
+ "Name": " A"
+		},
+		{
+			"Id": "ParamArmRA",
+			"GroupId": "ParamGroupArms",
+ "Name": " A"
+		},
+		{
+			"Id": "ParamArmLB",
+			"GroupId": "ParamGroupArms",
+ "Name": " B"
+		},
+		{
+			"Id": "ParamArmRB",
+			"GroupId": "ParamGroupArms",
+ "Name": " B"
+		},
+		{
+			"Id": "ParamHandLB",
+			"GroupId": "ParamGroupArms",
+ "Name": "B "
+		},
+		{
+			"Id": "ParamHandRB",
+			"GroupId": "ParamGroupArms",
+ "Name": "B "
+		},
+		{
+			"Id": "ParamHandL",
+			"GroupId": "ParamGroupArms",
+ "Name": ""
+		},
+		{
+			"Id": "ParamHandR",
+			"GroupId": "ParamGroupArms",
+ "Name": ""
+		},
+		{
+			"Id": "ParamBustY",
+			"GroupId": "ParamGroupSway",
+ "Name": " "
+		},
+		{
+			"Id": "ParamHairAhoge",
+			"GroupId": "ParamGroupSway",
+ "Name": " "
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "ParamGroupSway",
+ "Name": " "
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "ParamGroupSway",
+ "Name": " "
+		},
+		{
+			"Id": "ParamSideupRibbon",
+			"GroupId": "ParamGroupSway",
+ "Name": ""
+		},
+		{
+			"Id": "ParamRibbon",
+			"GroupId": "ParamGroupSway",
+ "Name": ""
+		},
+		{
+			"Id": "ParamSkirt",
+			"GroupId": "ParamGroupSway",
+ "Name": ""
+		},
+		{
+			"Id": "ParamSkirt2",
+			"GroupId": "ParamGroupSway",
+ "Name": ""
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[0]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[1]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[2]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[3]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[4]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[5]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh62",
+			"GroupId": "ParamGroup2",
+ "Name": "[6]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[0]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[1]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[2]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[3]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[4]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[5]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh61",
+			"GroupId": "ParamGroup",
+ "Name": "[6]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[0]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[1]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[2]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[3]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[4]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[5]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh55",
+			"GroupId": "ParamGroup4",
+ "Name": "[6]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[0]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[1]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[2]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[3]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[4]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[5]"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh54",
+			"GroupId": "ParamGroup3",
+ "Name": "[6]"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroupFace",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupEyes",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupEyeballs",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupBrows",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupMouth",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupBody",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupArms",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroupSway",
+			"GroupId": "",
+ "Name": ""
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+ "Name": " "
+		},
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+ "Name": " "
+		},
+		{
+			"Id": "ParamGroup4",
+			"GroupId": "",
+ "Name": " "
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+ "Name": " "
+		}
+	],
+	"Parts": [
+		{
+			"Id": "PartCore",
+			"Name": "Core"
+		},
+		{
+			"Id": "PartCheek",
+ "Name": ""
+		},
+		{
+			"Id": "PartBrow",
+ "Name": ""
+		},
+		{
+			"Id": "PartEye",
+ "Name": ""
+		},
+		{
+			"Id": "PartNose",
+ "Name": ""
+		},
+		{
+			"Id": "PartMouth",
+ "Name": ""
+		},
+		{
+			"Id": "PartFace",
+ "Name": ""
+		},
+		{
+			"Id": "PartEar",
+ "Name": ""
+		},
+		{
+			"Id": "PartHairSide",
+ "Name": ""
+		},
+		{
+			"Id": "PartHairFront",
+ "Name": ""
+		},
+		{
+			"Id": "PartHairBack",
+ "Name": ""
+		},
+		{
+			"Id": "PartNeck",
+ "Name": ""
+		},
+		{
+			"Id": "PartArmA",
+ "Name": "A"
+		},
+		{
+			"Id": "PartArmB",
+ "Name": "B"
+		},
+		{
+			"Id": "PartBody",
+ "Name": ""
+		},
+		{
+			"Id": "PartBackground",
+ "Name": ""
+		},
+		{
+			"Id": "PartSketch",
+ "Name": "[]"
+		},
+		{
+			"Id": "PartEyeBall",
+ "Name": ""
+		},
+		{
+			"Id": "ArtMesh55_Skinning",
+ "Name": ""
+		},
+		{
+			"Id": "Part4",
+ "Name": "()"
+		},
+		{
+			"Id": "ArtMesh54_Skinning",
+ "Name": "()"
+		},
+		{
+			"Id": "Part3",
+ "Name": "()"
+		},
+		{
+			"Id": "ArtMesh61_Skinning",
+ "Name": "()"
+		},
+		{
+			"Id": "Part",
+ "Name": "()"
+		},
+		{
+			"Id": "ArtMesh62_Skinning",
+ "Name": "()"
+		},
+		{
+			"Id": "Part2",
+ "Name": "()"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"ParamAngleX",
+			"ParamAngleY"
+		],
+		[
+			"ParamMouthForm",
+			"ParamMouthOpenY"
+		]
+	]
+}

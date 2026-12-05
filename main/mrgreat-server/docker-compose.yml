@@ -1,0 +1,23 @@
+# Konfigurasi Docker MrGreat Server (untuk hosting VPS / Hostinger)
+version: '3.8'
+services:
+  mrgreat-server:
+    build:
+      context: ../..
+      dockerfile: Dockerfile-server
+    container_name: mrgreat-server
+    restart: always
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Jakarta
+    ports:
+      # Port WebSocket Server
+      - "8000:8000"
+      # Port HTTP (OTA endpoint & Vision API)
+      - "8003:8003"
+    volumes:
+      # Direktori konfigurasi & basis pengetahuan
+      - ./data:/opt/mrgreat-server/data
+      - ./config:/opt/mrgreat-server/config
+      - ./music:/opt/mrgreat-server/music

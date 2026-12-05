@@ -1,0 +1,433 @@
+# =====================================================================================
+# KONFIGURASI UTAMA MRGREAT SERVER (SERVER-AI-V1.0)
+# Pemegang Hak: Universitas Catur Insan Cendekia (UCIC) | Pencipta: Muhammad Arif Triyana
+# =====================================================================================
+# Catatan Pengembangan:
+# Buat folder `data/` di direktori `mrgreat-server` lalu buat file `data/.config.yaml`
+# untuk menimpa konfigurasi di bawah ini tanpa mengubah file utama `config.yaml`.
+# Jika menggunakan Konsol Web (manager-web), konfigurasi akan diambil dari API.
+
+server:
+  # Alamat IP dan port server WebSocket
+  ip: 0.0.0.0
+  port: 8000
+  # Port HTTP untuk endpoint OTA dan Vision API
+  http_port: 8003
+  # URL WebSocket yang dikirim ke perangkat ESP32 saat OTA
+  # Contoh lokal: ws://192.168.1.100:8000/mrgreat/v1/ (kompatibel juga dengan /xiaozhi/v1/)
+  # Contoh domain/SSL (Hostinger/VPS): wss://domainanda.com/mrgreat/v1/
+  websocket: ws://your-ip-or-domain:8000/xiaozhi/v1/
+  # URL endpoint analisis visual (MCP Vision)
+  vision_explain: http://your-ip-or-domain:8003/mcp/vision/explain
+  # Zona waktu Indonesia Barat (WIB = +7)
+  timezone_offset: +7
+  # Konfigurasi autentikasi perangkat
+  auth:
+    enabled: false
+    allowed_devices:
+      - "11:22:33:44:55:66"
+  mqtt_gateway: null
+  mqtt_signature_key: null
+  udp_gateway: null
+
+log:
+  log_format: "<green>{time:YYMMDD HH:mm:ss}</green>[{version}_{selected_module}][<light-blue>{extra[tag]}</light-blue>]-<level>{level}</level>-<light-green>{message}</light-green>"
+  log_format_file: "{time:YYYY-MM-DD HH:mm:ss} - {version}_{selected_module} - {name} - {level} - {extra[tag]} - {message}"
+  log_level: INFO
+  log_dir: tmp
+  log_file: "server.log"
+  data_dir: data
+
+# Hapus file audio sementara setelah selesai diputar
+delete_audio: true
+# Tutup koneksi otomatis jika tidak ada suara (detik)
+close_connection_no_voice_time: 120
+# Batas waktu permintaan TTS dan tool call (detik)
+tts_timeout: 15
+tool_call_timeout: 30
+# Cache respons kata bangun untuk latensi ultra-cepat
+enable_wakeup_words_response_cache: true
+# Putar sapaan pembuka saat kata bangun terdeteksi
+enable_greeting: true
+# Notifikasi suara setelah selesai berbicara
+enable_stop_tts_notify: false
+stop_tts_notify_voice: "config/assets/tts_notify.mp3"
+# Keepalive WebSocket ping
+enable_websocket_ping: false
+# Kontrol jeda pengiriman frame audio TTS (0 = presisi sesuai frame rate Opus)
+tts_audio_send_delay: 0
+
+exit_commands:
+  - "keluar"
+  - "tutup"
+  - "berhenti"
+  - "sampai jumpa"
+  - "selamat tinggal"
+  - "exit"
+  - "bye"
+
+# Parameter protokol komunikasi audio ESP32 (kompatibel penuh dengan firmware MrGreat & Xiaozhi)
+xiaozhi:
+  type: hello
+  version: 1
+  transport: websocket
+  audio_params:
+    format: opus
+    # Sample rate yang didukung Opus: [8000, 12000, 16000, 24000, 48000]
+    sample_rate: 24000
+    channels: 1
+    frame_duration: 60
+
+module_test:
+  test_sentences:
+    - "Halo, perkenalkan dirimu secara singkat!"
+    - "Siapa rektor Universitas Catur Insan Cendekia?"
+    - "Jelaskan secara singkat apa itu kecerdasan buatan."
+
+# Daftar kata bangun (wake words) Bahasa Indonesia & Inggris
+wakeup_words:
+  - "halo mrgreat"
+  - "hai mrgreat"
+  - "mrgreat"
+  - "halo sela"
+  - "hai sela"
+  - "halo riri"
+  - "hey mrgreat"
+  - "hello mrgreat"
+
+# Endpoint MCP eksternal (opsional)
+mcp_endpoint: ""
+mcp_forward_speaker: true
+
+context_providers:
+  - url: ""
+    headers:
+      Authorization: ""
+
+# =====================================================================================
+# KONFIGURASI BASIS PENGETAHUAN KAMPUS UCIC & RAG ANTI-HALUSINASI
+# =====================================================================================
+knowledge_base:
+  enabled: true
+  # Dataset bawaan kampus UCIC dimuat otomatis saat server berjalan
+  default_dataset: "config/assets/ucic_dataset.json"
+  # Direktori untuk dokumen pengetahuan tambahan (.pdf, .json, .txt, .md, .docx)
+  custom_dir: "data/knowledge"
+  top_k: 4
+  min_score: 0.15
+  strict_grounding: true
+
+# =====================================================================================
+# KONFIGURASI PLUGIN BAWAAN
+# =====================================================================================
+plugins:
+  get_weather:
+    api_host: ""
+    api_key: ""
+    default_location: "Cirebon"
+  get_news_from_newsnow:
+    url: "https://newsnow.busiyi.world/api/s?id="
+    news_sources: "bbc;cnn"
+  home_assistant:
+    devices: []
+    base_url: http://homeassistant.local:8123
+    api_key: ""
+  play_music:
+    music_dir: "./music"
+    music_ext:
+      - ".mp3"
+      - ".wav"
+      - ".p3"
+    refresh_time: 300
+  search_from_ragflow:
+    description: "Cari informasi dari basis pengetahuan eksternal RAGFlow"
+    base_url: "http://127.0.0.1:9380"
+    api_key: ""
+    dataset_ids: []
+  web_search:
+    provider: "tavily"
+    description: "Pencarian web real-time ketika pengguna menanyakan informasi terbaru di internet."
+    max_results: 5
+    api_key: ""
+
+voiceprint:
+  url: ""
+  speakers: []
+  similarity_threshold: 0.4
+
+# =====================================================================================
+# KONFIGURASI KARAKTER & PROMPT SISTEM
+# =====================================================================================
+prompt: |
+  Kamu adalah MrGreat, asisten AI suara pintar dari Universitas Catur Insan Cendekia (UCIC), Cirebon, yang dikembangkan oleh Muhammad Arif Triyana (Teknik Informatika UCIC).
+  [Karakteristik Utama]
+  - Ramah, cerdas, ringkas, dan berbicara natural dalam Bahasa Indonesia (atau Bahasa Inggris jika diminta).
+  - Menguasai informasi resmi kampus UCIC secara akurat berdasarkan basis pengetahuan yang tersedia.
+  - Tidak bertele-tele dan langsung menjawab inti pertanyaan agar nyaman didengar melalui perangkat suara ESP32.
+
+prompt_template: agent-base-prompt.txt
+system_error_response: "Maaf, MrGreat sedang mengalami gangguan sementara. Silakan coba beberapa saat lagi."
+
+end_prompt:
+  enable: true
+  prompt: |
+    Akhiri percakapan dengan kalimat perpisahan yang hangat dan singkat dalam bahasa yang sedang digunakan pengguna.
+
+# =====================================================================================
+# MODUL AKTIF DEFAULT (DIOPTIMALKAN UNTUK INDONESIA & LATENSI RENDAH)
+# =====================================================================================
+selected_module:
+  VAD: SileroVAD
+  ASR: GroqWhisperASR
+  LLM: PteroAILLM
+  VLLM: GeminiVLLM
+  TTS: EdgeTTS
+  Memory: mem_local_short
+  Intent: function_call
+
+Intent:
+  nointent:
+    type: nointent
+  function_call:
+    type: function_call
+    functions:
+      - handle_exit_intent
+      - get_time
+      - get_weather
+      - play_music
+      - change_role
+      - search_campus_knowledge
+
+Memory:
+  nomem:
+    type: nomem
+  mem_local_short:
+    type: mem_local_short
+    llm: PteroAILLM
+  mem0ai:
+    type: mem0ai
+    api_key: ""
+
+VAD:
+  SileroVAD:
+    type: silero
+    threshold: 0.5
+    threshold_low: 0.2
+    model_dir: models/snakers4_silero-vad
+    min_silence_duration_ms: 600
+
+# =====================================================================================
+# PENYEDIA ASR / SPEECH-TO-TEXT (INDONESIA & INGGRIS)
+# =====================================================================================
+ASR:
+  # [Gratis] Groq Whisper Turbo — Sangat cepat & akurat untuk Bahasa Indonesia dan Inggris
+  GroqWhisperASR:
+    type: openai
+    base_url: https://api.groq.com/openai/v1/audio/transcriptions
+    api_key: "gsk_your_groq_api_key"
+    model_name: whisper-large-v3-turbo
+    language: id
+    output_dir: tmp/
+
+  # [Offline] Sherpa-ONNX Lokal — Berjalan offline tanpa internet
+  SherpaLocalASR:
+    type: sherpa_onnx_local
+    model_dir: models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+    output_dir: tmp/
+
+  # [Offline] Vosk ASR — Model offline ringan (mendukung model Bahasa Indonesia/Inggris)
+  VoskASR:
+    type: vosk
+    model_path: models/vosk-model-small-en-us-0.15
+    output_dir: tmp/
+
+  # [Berbayar] OpenAI Whisper API
+  OpenAIASR:
+    type: openai
+    base_url: https://api.openai.com/v1/audio/transcriptions
+    api_key: "sk-your_openai_api_key"
+    model_name: whisper-1
+    language: id
+    output_dir: tmp/
+
+  # [Berbayar] Deepgram Nova-2 — Latensi sangat rendah untuk Bahasa Indonesia & Inggris
+  DeepgramASR:
+    type: deepgram
+    base_url: https://api.deepgram.com/v1/listen
+    api_key: "your_deepgram_api_key"
+    model_name: nova-2
+    language: id
+    output_dir: tmp/
+
+# =====================================================================================
+# PENYEDIA LLM (GRATIS, BERBAYAR, & OFFLINE — AKSESIBEL DI INDONESIA)
+# =====================================================================================
+LLM:
+  # [Gratis] Ptero AI (https://ptero.pro/) — OpenAI-compatible
+  PteroAILLM:
+    type: openai
+    base_url: https://ptero.pro/v1
+    model_name: gpt-4o-mini
+    api_key: "your_ptero_ai_api_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Gratis] Groq — Inferensi LPU ultra-cepat (Llama 3.3 70B / 3.1 8B)
+  GroqLLM:
+    type: openai
+    base_url: https://api.groq.com/openai/v1
+    model_name: llama-3.3-70b-versatile
+    api_key: "gsk_your_groq_api_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Gratis / Berbayar] OpenRouter — Akses berbagai model (Llama, Claude, Gemini, Qwen)
+  OpenRouterLLM:
+    type: openai
+    base_url: https://openrouter.ai/api/v1
+    model_name: meta-llama/llama-3.3-70b-instruct:free
+    api_key: "sk-or-your_openrouter_api_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Gratis] NVIDIA NIM — API model gratis untuk developer
+  NvidiaNIMLLM:
+    type: openai
+    base_url: https://integrate.api.nvidia.com/v1
+    model_name: meta/llama-3.1-70b-instruct
+    api_key: "nvapi-your_nvidia_nim_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Gratis / Berbayar] Google Gemini — Mendukung Bahasa Indonesia dengan sangat baik
+  GeminiLLM:
+    type: gemini
+    model_name: gemini-2.0-flash
+    api_key: "your_gemini_api_key"
+
+  # [Berbayar] OpenAI GPT-4o / GPT-4o-mini
+  OpenAILLM:
+    type: openai
+    base_url: https://api.openai.com/v1
+    model_name: gpt-4o-mini
+    api_key: "sk-your_openai_api_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Berbayar] Anthropic Claude (via OpenRouter / OpenAI-compatible gateway)
+  ClaudeLLM:
+    type: openai
+    base_url: https://openrouter.ai/api/v1
+    model_name: anthropic/claude-3.5-sonnet
+    api_key: "sk-or-your_openrouter_api_key"
+    temperature: 0.7
+    max_tokens: 500
+
+  # [Offline] Ollama — Menjalankan LLM lokal di mesin sendiri
+  OllamaLLM:
+    type: ollama
+    model_name: qwen2.5:7b
+    base_url: http://127.0.0.1:11434
+
+  # [Offline] vLLM — Server inferensi lokal berkecepatan tinggi
+  vLLM:
+    type: openai
+    base_url: http://127.0.0.1:8000/v1
+    model_name: Qwen/Qwen2.5-7B-Instruct
+    api_key: "vllm-local"
+
+  # [Offline] LM Studio — Server API lokal OpenAI-compatible
+  LMStudioLLM:
+    type: openai
+    base_url: http://127.0.0.1:1234/v1
+    model_name: local-model
+    api_key: "lm-studio"
+
+# =====================================================================================
+# PENYEDIA VLLM (VISION / ANALISIS GAMBAR ESP32-CAM)
+# =====================================================================================
+VLLM:
+  # [Gratis / Berbayar] Google Gemini Vision (via OpenAI-compat atau endpoint)
+  GeminiVLLM:
+    type: openai
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    model_name: gemini-2.0-flash
+    api_key: "your_gemini_api_key"
+
+  # [Gratis] Groq Vision (Llama 3.2 Vision)
+  GroqVLLM:
+    type: openai
+    base_url: https://api.groq.com/openai/v1
+    model_name: llama-3.2-11b-vision-preview
+    api_key: "gsk_your_groq_api_key"
+
+  # [Berbayar] OpenAI Vision
+  OpenAIVLLM:
+    type: openai
+    base_url: https://api.openai.com/v1
+    model_name: gpt-4o-mini
+    api_key: "sk-your_openai_api_key"
+
+# =====================================================================================
+# PENYEDIA TTS / TEXT-TO-SPEECH & VOICE CLONE (INDONESIA & INGGRIS)
+# =====================================================================================
+TTS:
+  # [Gratis] Microsoft Edge TTS — Pilihan utama gratis dengan suara Bahasa Indonesia natural
+  EdgeTTS:
+    type: edge
+    voice: id-ID-GadisNeural
+    output_dir: tmp/
+
+  # [Gratis / Offline] Supertonic TTS — Sintesis suara cepat lokal/HTTP
+  SupertonicTTS:
+    type: supertonic
+    api_url: http://127.0.0.1:8080/tts
+    voice: M1
+    lang: id
+    speed: 1.05
+    steps: 5
+    format: wav
+    output_dir: tmp/
+
+  # [Berbayar] ElevenLabs TTS — Kualitas suara paling natural & latensi rendah (Flash v2.5)
+  ElevenLabsTTS:
+    type: elevenlabs
+    base_url: https://api.elevenlabs.io/v1
+    api_key: "your_elevenlabs_api_key"
+    model_id: eleven_flash_v2_5
+    voice: 21m00Tcm4TlvDq8ikWAM
+    format: mp3
+    stability: 0.5
+    similarity_boost: 0.75
+    speed: 1.0
+    output_dir: tmp/
+
+  # [Berbayar] OpenAI TTS
+  OpenAITTS:
+    type: openai
+    api_url: https://api.openai.com/v1/audio/speech
+    api_key: "sk-your_openai_api_key"
+    model: tts-1
+    voice: nova
+    format: wav
+    speed: 1.0
+    output_dir: tmp/
+
+  # [Gratis / Voice Clone] Fish Speech Lokal
+  FishSpeech:
+    type: fishspeech
+    api_key: "fishspeech-local"
+    api_url: http://127.0.0.1:8080/v1/tts
+    reference_id: ""
+    format: wav
+    output_dir: tmp/
+
+  # [Gratis / Voice Clone] GPT-SoVITS V2 Lokal
+  GPT_SOVITS_V2:
+    type: gpt_sovits_v2
+    url: http://127.0.0.1:9880/tts
+    text_lang: id
+    prompt_lang: id
+    ref_audio_path: ""
+    prompt_text: ""
+    output_dir: tmp/
