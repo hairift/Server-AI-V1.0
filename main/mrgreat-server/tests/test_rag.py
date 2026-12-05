@@ -1,6 +1,6 @@
 """RAG(). 
 
-xiaozhi-esp32-server RAG provider —— RAG 
+mrgreat-server RAG provider —— RAG 
 MemoryProvider(mem0ai / powermem) ``query_memory`` LLM 
 . save → query → Hasil . 
 

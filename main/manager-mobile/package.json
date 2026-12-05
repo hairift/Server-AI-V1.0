@@ -1,5 +1,5 @@
 {
-  "name": "xiaozhi-mobile-admin",
+  "name": "mrgreat-mobile-admin",
   "type": "commonjs",
   "version": "3.4.0",
   "unibest-version": "3.4.0",
@@ -9,7 +9,7 @@
   "author": {
     "name": "huangjunsen",
  "zhName": "",
-    "email": "huangjunsen@xiaozhi.com",
+    "email": "huangjunsen@mrgreat.com",
     "github": "https://github.com/huangjunsen0406",
     "gitee": "https://gitee.com/huang-jun-sen"
   },

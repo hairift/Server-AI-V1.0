@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="xiaozhi.modules.agent.dao.AiAgentChatHistoryDao">
-  <resultMap id="BaseResultMap" type="xiaozhi.modules.agent.entity.AgentChatHistoryEntity">
+<mapper namespace="mrgreat.modules.agent.dao.AiAgentChatHistoryDao">
+  <resultMap id="BaseResultMap" type="mrgreat.modules.agent.entity.AgentChatHistoryEntity">
     <!--@mbg.generated-->
     <!--@Table ai_agent_chat_history-->
     <id column="id" jdbcType="BIGINT" property="id" />
@@ -22,11 +22,11 @@
     created_at, updated_at
   </sql>
 
-  <resultMap id="SessionPageResultMap" type="xiaozhi.modules.agent.dto.AgentChatSessionDTO">
+  <resultMap id="SessionPageResultMap" type="mrgreat.modules.agent.dto.AgentChatSessionDTO">
     <result column="session_id" property="sessionId" />
  <!-- TipeProsesKoneksi -->
     <result column="created_at" property="createdAtTimestamp"
-      typeHandler="xiaozhi.modules.agent.typehandler.TimestampToLongTypeHandler" />
+      typeHandler="mrgreat.modules.agent.typehandler.TimestampToLongTypeHandler" />
  <!-- Waktu, Klien -->
     <result column="created_at" property="createdAt" />
     <result column="chat_count" property="chatCount" />

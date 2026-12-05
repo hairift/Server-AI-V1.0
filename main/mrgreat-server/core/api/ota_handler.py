@@ -138,7 +138,7 @@ class OTAHandler(BaseHandler):
         if "" not in websocket_config:
             return websocket_config
         else:
-            return f"ws://{local_ip}:{port}/xiaozhi/v1/"
+            return f"ws://{local_ip}:{port}/mrgreat/v1/"
 
     async def handle_post(self, request):
         """Proses OTA POST Permintaan
@@ -317,9 +317,9 @@ class OTAHandler(BaseHandler):
                         chosen_version = ver
                         # Use get_vision_url to get the base URL and replace the path
                         vision_url = get_vision_url(self.config)
-                        # Replace the path from "/mcp/vision/explain" to "/xiaozhi/ota/download/{fname}"
+                        # Replace the path from "/mcp/vision/explain" to "/mrgreat/ota/download/{fname}"
                         chosen_url = vision_url.replace(
-                            "/mcp/vision/explain", f"/xiaozhi/ota/download/{fname}"
+                            "/mcp/vision/explain", f"/mrgreat/ota/download/{fname}"
                         )
                         break
 
@@ -372,7 +372,7 @@ class OTAHandler(BaseHandler):
     async def handle_download(self, request):
         """
  Unduh
- URL: /xiaozhi/ota/download/{filename}
+ URL: /mrgreat/ota/download/{filename}
  - Unduh data/bin Direktori .bin Berkas
  - filename basename 
  """

@@ -393,7 +393,7 @@ import sys, yaml;
 config_path = '/opt/mrgreat-server/data/.config.yaml'; 
 with open(config_path, 'r') as f: 
     config = yaml.safe_load(f) or {}; 
-config['manager-api'] = {'url': 'http://mrgreat-server-web:8002/xiaozhi', 'secret': '$SECRET_KEY'}; 
+config['manager-api'] = {'url': 'http://mrgreat-server-web:8002/mrgreat', 'secret': '$SECRET_KEY'}; 
 with open(config_path, 'w') as f: 
     yaml.dump(config, f); 
 "
@@ -407,7 +407,7 @@ LOCAL_IP=$(hostname -I | awk '{print $1}')
 whiptail --title "!" --msgbox "\
 Alamat: \n\
 Alamat: http://$LOCAL_IP:8002\n\
-OTA Alamat: http://$LOCAL_IP:8002/xiaozhi/ota/\n\
+OTA Alamat: http://$LOCAL_IP:8002/mrgreat/ota/\n\
 Alamat: http://$LOCAL_IP:8003/mcp/vision/explain\n\
-WebSocket Alamat: ws://$LOCAL_IP:8000/xiaozhi/v1/\n\
+WebSocket Alamat: ws://$LOCAL_IP:8000/mrgreat/v1/\n\
 \n!!\nEnterKeluar..." 16 70

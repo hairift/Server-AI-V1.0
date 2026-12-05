@@ -55,7 +55,7 @@ async function submitConfig() {
  // ESP32Koneksi
   const connected = await checkESP32Connection()
   if (!connected) {
-    toast.error(t('deviceConfig.connectXiaozhiHotspot'))
+    toast.error(t('deviceConfig.connectMrGreatHotspot'))
     return
   }
 
@@ -79,7 +79,7 @@ async function submitConfig() {
  console.log('WiFiRespons:', response)
 
     if (response.statusCode === 200 && (response.data as any)?.success) {
-      toast.success(`${t('deviceConfig.configSuccess')}！${t('deviceConfig.deviceWillConnectTo')} ${props.selectedNetwork.ssid}，${t('deviceConfig.deviceWillRestart')}。${t('deviceConfig.pleaseDisconnectXiaozhiHotspot')}`)
+      toast.success(`${t('deviceConfig.configSuccess')}！${t('deviceConfig.deviceWillConnectTo')} ${props.selectedNetwork.ssid}，${t('deviceConfig.deviceWillRestart')}。${t('deviceConfig.pleaseDisconnectMrGreatHotspot')}`)
  // PerangkatKeluar
       setTimeout(() => {
         uni.request({
@@ -144,7 +144,7 @@ async function submitConfig() {
       </view>
       <view class="help-content">
         <text class="help-item">
-          1. {{ t('deviceConfig.phoneConnectXiaozhiHotspot') }} (xiaozhi-XXXXXX)
+          1. {{ t('deviceConfig.phoneConnectMrGreatHotspot') }} (mrgreat-XXXXXX)
         </text>
         <text class="help-item">
           2. {{ t('deviceConfig.selectTargetWifiNetwork') }}

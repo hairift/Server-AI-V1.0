@@ -19,8 +19,8 @@ server:
  vision_explain: http://ip:Port/mcp/vision/explain
 manager-api:
  # manager-apiAlamat, ip
- # docker, Silakan http://mrgreat-server-web:8002/xiaozhi
-  url: http://127.0.0.1:8002/xiaozhi
+ # docker, Silakan http://mrgreat-server-web:8002/mrgreat
+  url: http://127.0.0.1:8002/mrgreat
  # manager-apitoken, server.secret
  secret: server.secret
 # DefaultTemplateBerkas

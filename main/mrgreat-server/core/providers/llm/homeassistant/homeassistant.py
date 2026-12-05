@@ -15,7 +15,7 @@ class LLMProvider(LLMProviderBase):
         self.api_url = f"{self.base_url}/api/conversation/process"  # API URL
 
     def response(self, session_id, dialogue, **kwargs):
-        # home assistant, xiaozhi ai, Penggunahome assistant
+        # home assistant, mrgreat ai, Penggunahome assistant
 
         # role 'user' content
         input_text = None

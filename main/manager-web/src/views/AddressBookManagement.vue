@@ -588,22 +588,22 @@ export default {
     getDeviceAvatar(deviceId) {
  // deviceId MD5, Pilih
       const avatars = [
-        require('@/assets/device-avatars/xiaozhi-logo1.png'),
-        require('@/assets/device-avatars/xiaozhi-logo2.png'),
-        require('@/assets/device-avatars/xiaozhi-logo3.png'),
-        require('@/assets/device-avatars/xiaozhi-logo4.png'),
-        require('@/assets/device-avatars/xiaozhi-logo5.png'),
-        require('@/assets/device-avatars/xiaozhi-logo6.png'),
-        require('@/assets/device-avatars/xiaozhi-logo7.png'),
-        require('@/assets/device-avatars/xiaozhi-logo8.png'),
-        require('@/assets/device-avatars/xiaozhi-logo9.png'),
-        require('@/assets/device-avatars/xiaozhi-logo10.png'),
-        require('@/assets/device-avatars/xiaozhi-logo11.png'),
-        require('@/assets/device-avatars/xiaozhi-logo12.png'),
-        require('@/assets/device-avatars/xiaozhi-logo13.png'),
-        require('@/assets/device-avatars/xiaozhi-logo14.png'),
-        require('@/assets/device-avatars/xiaozhi-logo15.png'),
-        require('@/assets/device-avatars/xiaozhi-logo16.png')
+        require('@/assets/device-avatars/mrgreat-avatar1.png'),
+        require('@/assets/device-avatars/mrgreat-avatar2.png'),
+        require('@/assets/device-avatars/mrgreat-avatar3.png'),
+        require('@/assets/device-avatars/mrgreat-avatar4.png'),
+        require('@/assets/device-avatars/mrgreat-avatar5.png'),
+        require('@/assets/device-avatars/mrgreat-avatar6.png'),
+        require('@/assets/device-avatars/mrgreat-avatar7.png'),
+        require('@/assets/device-avatars/mrgreat-avatar8.png'),
+        require('@/assets/device-avatars/mrgreat-avatar9.png'),
+        require('@/assets/device-avatars/mrgreat-avatar10.png'),
+        require('@/assets/device-avatars/mrgreat-avatar11.png'),
+        require('@/assets/device-avatars/mrgreat-avatar12.png'),
+        require('@/assets/device-avatars/mrgreat-avatar13.png'),
+        require('@/assets/device-avatars/mrgreat-avatar14.png'),
+        require('@/assets/device-avatars/mrgreat-avatar15.png'),
+        require('@/assets/device-avatars/mrgreat-avatar16.png')
       ];
  // , deviceId 
       let hash = 0;
@@ -1244,7 +1244,7 @@ export default {
   padding-top: 20px;
 
   .el-button--primary {
-    background: linear-gradient(135deg, #6b8cff, #a966ff);
+    background: var(--color-brand);
     border: none;
     width: 120px;
   }

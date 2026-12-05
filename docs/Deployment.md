@@ -25,7 +25,7 @@ Jalankan server:
 python app.py
 ```
 Server akan aktif pada:
-- **WebSocket:** `ws://<IP-LOKAL>:8000/mrgreat/v1/` (juga kompatibel dengan `/xiaozhi/v1/`)
+- **WebSocket:** `ws://<IP-LOKAL>:8000/mrgreat/v1/` (juga kompatibel dengan `/mrgreat/v1/`)
 - **HTTP OTA & Vision:** `http://<IP-LOKAL>:8003/mrgreat/ota/`
 
 ## 2. Menjalankan Konsol Web (`manager-web`)

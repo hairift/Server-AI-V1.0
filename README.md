@@ -171,26 +171,25 @@ MrGreat Server menyertakan mesin **RAG Hibrida Lokal** (`main/mrgreat-server/cor
 
 ## Panduan Menjalankan Server
 
-### Mode 1: Pengembangan Manual di Laptop (Tanpa Docker)
+### Mode 1: Pengembangan Manual di Laptop (Tanpa Docker — Terima Jadi)
 
-1. **Core AI Server (`main/mrgreat-server` — Python 3.11+):**
+1. **Jalankan Konsol Web + API Lokal Mandiri (1 Perintah, Tanpa MySQL/Redis/Docker):**
+   ```powershell
+   cd main/mrgreat-server
+   python local_console_server.py
+   ```
+   Buka langsung di browser: **`http://localhost:8002`**
+   - **Akun Admin (Super Admin):** Username `admin` | Password `Admin@123456`
+   - **Akun Pengguna Biasa:** Username `user` | Password `User@123456`
+2. **Jalankan Core Voice AI Server ESP32 (`main/mrgreat-server` — Python 3.11+):**
    ```powershell
    cd main/mrgreat-server
    pip install -r requirements.txt
    python app.py
    ```
-2. **Konsol Web (`main/manager-web` — Node.js 18+):**
-   ```powershell
-   cd main/manager-web
-   npm install
-   npm run serve
-   ```
-   Akses Konsol Web di `http://localhost:8001`.
-3. **Backend API (`main/manager-api` — Java 21 + MySQL + Redis):**
-   ```powershell
-   cd main/manager-api
-   mvn spring-boot:run
-   ```
+3. *(Opsional untuk Development Frontend / Backend Java)*:
+   - Frontend Vue dev server: `cd main/manager-web && npm install && npm run serve` (`http://localhost:8001`)
+   - Backend Java Spring Boot: `cd main/manager-api && mvn spring-boot:run`
 
 ### Mode 2: Hosting Produksi (Docker di Hostinger / VPS)
 

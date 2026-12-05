@@ -498,7 +498,7 @@ export default {
 .feature-card-item.feature-enabled {
   border: 2px solid transparent;
   background: linear-gradient(white, white) padding-box,
-              linear-gradient(to right, #4a7cfd, #8154fc) border-box;
+              var(--color-brand) border-box;
   box-shadow: 0 4px 10px rgba(95, 112, 243, 0.2);
   transform: translateY(-2px);
 }

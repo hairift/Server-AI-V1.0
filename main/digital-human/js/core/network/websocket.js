@@ -358,7 +358,7 @@ export class WebSocketHandler {
                             "tools": {}
                         },
                         "serverInfo": {
-                            "name": "xiaozhi-web-test",
+                            "name": "mrgreat-web-test",
                             "version": "2.1.0"
                         }
                     }

@@ -23,7 +23,7 @@ TAG = __name__
 # IDE(Trae CN ) ffmpeg/ffprobe PATH : 
 # Python Direktori bin PATH , pydub.utils.which() 
 # conda env , PATH, import . 
-# XIAOZHI_PYDUB_OVERRIDE_FFMPEG=0 Tutup. 
+# MRGREAT_PYDUB_OVERRIDE_FFMPEG=0 Tutup. 
 #
 # + : Thread with , PATH
 # , ref_count . finally Simpan/
@@ -35,7 +35,7 @@ _ffmpeg_original_path: str | None = None
 
 @contextmanager
 def _ffmpeg_path_override():
-    if os.environ.get("XIAOZHI_PYDUB_OVERRIDE_FFMPEG", "1") != "1":
+    if os.environ.get("MRGREAT_PYDUB_OVERRIDE_FFMPEG", "1") != "1":
         yield
         return
     bin_dir = os.path.dirname(sys.executable)

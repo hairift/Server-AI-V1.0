@@ -22,139 +22,103 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.custom-button--default {
+.custom-button {
   width: fit-content;
-  background: #4998ff;
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 
   &.el-button--small {
-    padding: 9px 14px;
-    font-size: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
   &.el-button--medium {
-    padding: 12px 20px;
+    padding: 10px 18px;
+    font-size: 14px;
   }
+}
 
-  &:hover {
-    background: #62a4fc;
-    color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 2px 8px rgba(74, 124, 253, 0.2);
-    transform: translateY(-2px);
+.custom-button--default {
+  background-color: var(--color-surface);
+  color: var(--color-brand);
+  border-color: var(--color-border-strong);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+    border-color: var(--color-brand);
   }
 
   &.is-disabled,
   &.is-disabled:hover {
-    background: linear-gradient(to right, #f0f3fe, #f5f6fe);
-    color: rgba(74, 124, 253, 0.5);
-    border-color: transparent;
-    box-shadow: none;
-    transform: none;
+    background-color: var(--color-surface-subtle);
+    color: var(--color-ink-muted);
+    border-color: var(--color-border);
     cursor: not-allowed;
   }
 }
 
 .custom-button--confirm {
-  width: fit-content;
-  background: linear-gradient(to right, #4a7cfd, #8154fc);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  border-color: var(--color-brand);
 
-  &.el-button--small {
-    padding: 9px 14px;
-    font-size: 12px;
-  }
-  &.el-button--medium {
-    padding: 12px 20px;
-  }
-
-  &:hover {
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 2px 8px rgba(74, 124, 253, 0.3);
-    transform: translateY(-2px);
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-brand-hover);
+    color: #FFFFFF;
+    border-color: var(--color-brand-hover);
   }
 
   &.is-disabled,
   &.is-disabled:hover {
-    background: linear-gradient(to right, #a0b4fd, #b8a4fd);
-    color: rgba(255, 255, 255, 0.6);
-    border-color: transparent;
-    box-shadow: none;
-    transform: none;
+    background-color: #94A3B8;
+    color: #FFFFFF;
+    border-color: #94A3B8;
     cursor: not-allowed;
   }
 }
 
 .custom-button--delete {
-  width: fit-content;
-  background: #ff6b6b;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  border-color: var(--color-danger);
 
-  &.el-button--small {
-    padding: 9px 14px;
-    font-size: 12px;
-  }
-  &.el-button--medium {
-    padding: 12px 20px;
-  }
-
-  &:hover {
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
-    transform: translateY(-2px);
+  &:hover,
+  &:focus-visible {
+    background-color: #991B1B;
+    color: #FFFFFF;
+    border-color: #991B1B;
   }
 
   &.is-disabled,
   &.is-disabled:hover {
-    background: linear-gradient(to right, #ffaaaa, #ffcaca);
-    color: rgba(255, 255, 255, 0.6);
-    border-color: transparent;
-    box-shadow: none;
-    transform: none;
+    background-color: #FCA5A5;
+    color: #FFFFFF;
+    border-color: #FCA5A5;
     cursor: not-allowed;
   }
 }
 
 .custom-button--add {
-  width: fit-content;
-  background: #52c41a;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  background-color: var(--color-success);
+  color: #FFFFFF;
+  border-color: var(--color-success);
 
-  &.el-button--small {
-    padding: 9px 14px;
-    font-size: 12px;
-  }
-  &.el-button--medium {
-    padding: 12px 20px;
-  }
-
-  &:hover {
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
-    transform: translateY(-2px);
+  &:hover,
+  &:focus-visible {
+    background-color: #065F46;
+    color: #FFFFFF;
+    border-color: #065F46;
   }
 
   &.is-disabled,
   &.is-disabled:hover {
-    background: linear-gradient(to right, #a0e89a, #c4f0c0);
-    color: rgba(255, 255, 255, 0.6);
-    border-color: transparent;
-    box-shadow: none;
-    transform: none;
+    background-color: #6EE7B7;
+    color: #064E3B;
+    border-color: #6EE7B7;
     cursor: not-allowed;
   }
 }

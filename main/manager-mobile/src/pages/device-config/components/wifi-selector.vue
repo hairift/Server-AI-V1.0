@@ -45,7 +45,7 @@ const networkDisplayText = computed(() => {
   return selectedNetwork.value.ssid
 })
 
-// xiaozhiKoneksiStatus
+// mrgreatKoneksiStatus
 async function checkESP32Connection() {
   checkingConnection.value = true
   try {
@@ -56,12 +56,12 @@ async function checkESP32Connection() {
     })
     isConnectedToESP32.value = response.statusCode === 200
     emit('connection-status', isConnectedToESP32.value)
- console.log(`${t('deviceConfig.xiaozhi')}KoneksiStatus:`, isConnectedToESP32.value)
+ console.log(`${t('deviceConfig.mrgreat')}KoneksiStatus:`, isConnectedToESP32.value)
   }
   catch (error) {
     isConnectedToESP32.value = false
     emit('connection-status', false)
- console.log('xiaozhiKoneksiGagal:', error)
+ console.log('mrgreatKoneksiGagal:', error)
   }
   finally {
     checkingConnection.value = false
@@ -71,7 +71,7 @@ async function checkESP32Connection() {
 // WiFi
 async function scanWifi() {
   if (!isConnectedToESP32.value) {
-    toast.error(t('deviceConfig.connectXiaozhiHotspot'))
+    toast.error(t('deviceConfig.connectMrGreatHotspot'))
     return
   }
 
@@ -131,11 +131,11 @@ async function scanWifi() {
 
 // 
 async function showNetworkSelector() {
- // xiaozhiKoneksiStatus
+ // mrgreatKoneksiStatus
   await checkESP32Connection()
 
   if (!isConnectedToESP32.value) {
-    toast.error(t('deviceConfig.connectXiaozhiHotspot'))
+    toast.error(t('deviceConfig.connectMrGreatHotspot'))
     return
   }
 
@@ -220,12 +220,12 @@ onMounted(() => {
 
 <template>
   <view class="wifi-selector">
- <!-- XiaozhiKoneksiStatus -->
+ <!-- MrGreatKoneksiStatus -->
     <view v-if="props.autoConnect" class="connection-status">
       <view v-if="!isConnectedToESP32" class="status-warning">
         <view class="status-content">
           <text class="warning-text">
-            {{ t('deviceConfig.connectXiaozhiHotspot') }} (xiaozhi-XXXXXX)
+            {{ t('deviceConfig.connectMrGreatHotspot') }} (mrgreat-XXXXXX)
           </text>
           <wd-button
             size="small"
@@ -240,7 +240,7 @@ onMounted(() => {
       <view v-else class="status-success">
         <view class="status-content">
           <text class="success-text">
-            {{ t('deviceConfig.connectedXiaozhiHotspot') }}
+            {{ t('deviceConfig.connectedMrGreatHotspot') }}
           </text>
           <wd-button
             size="small"

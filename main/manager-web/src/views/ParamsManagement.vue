@@ -852,7 +852,7 @@ export default {
   }
 
   &.active {
-    background: linear-gradient(135deg, #6b8cff, #7a6dff);
+    background: var(--color-brand);
     border-color: transparent;
     color: #fff;
     box-shadow: 0 4px 12px rgba(107, 140, 255, 0.28);

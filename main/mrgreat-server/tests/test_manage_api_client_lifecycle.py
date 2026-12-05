@@ -28,7 +28,7 @@ class ManageApiClientLifecycleTest(unittest.IsolatedAsyncioTestCase):
         self.api = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.api)
         self.cls = self.api.ManageApiClient
-        self.cls({'manager-api': {'url': 'http://offline.invalid/xiaozhi',
+        self.cls({'manager-api': {'url': 'http://offline.invalid/mrgreat',
                   'secret': 'synthetic-test', 'max_retries': 1, 'retry_delay': 0}})
         self.clients = []
         self.requests = []
@@ -55,7 +55,7 @@ class ManageApiClientLifecycleTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_success_preserves_url_headers_and_payload(self):
         async def handle(request):
-            self.assertEqual(str(request.url), 'http://offline.invalid/xiaozhi/report')
+            self.assertEqual(str(request.url), 'http://offline.invalid/mrgreat/report')
             self.assertEqual(request.headers['authorization'], 'Bearer synthetic-test')
             self.assertEqual(request.content, b'{"value":123}')
             return httpx.Response(200, json={'code': 0, 'data': {'ok': True}})

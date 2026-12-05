@@ -524,7 +524,7 @@ export default {
     width: 3px;
     height: 50%;
     max-height: 80px;
-    background: linear-gradient(to top, #a5b4fc 0%, #c4b5fd 100%);
+    background: var(--color-brand);
     border-radius: 2px;
     transform-origin: center;
     animation: voice-wave 1.2s ease-in-out infinite paused;

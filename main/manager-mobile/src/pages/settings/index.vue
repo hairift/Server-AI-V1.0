@@ -68,7 +68,7 @@ function validateUrl() {
     return
   }
 
-  if (!/^https?:\/\/.+\/xiaozhi$/.test(baseUrlInput.value)) {
+  if (!/^https?:\/\/.+\/mrgreat$/.test(baseUrlInput.value)) {
     urlError.value = t('settings.validServerUrl')
   }
 }
@@ -78,7 +78,7 @@ async function testServerBaseUrl() {
  // Kesalahan
   urlError.value = ''
 
-  if (!baseUrlInput.value || !/^https?:\/\/.+\/xiaozhi$/.test(baseUrlInput.value)) {
+  if (!baseUrlInput.value || !/^https?:\/\/.+\/mrgreat$/.test(baseUrlInput.value)) {
     return false
   }
 
@@ -112,7 +112,7 @@ async function testServerBaseUrl() {
 
 // SimpanAlamat
 async function saveServerBaseUrl() {
-  if (!baseUrlInput.value || !/^https?:\/\/.+\/xiaozhi$/.test(baseUrlInput.value)) {
+  if (!baseUrlInput.value || !/^https?:\/\/.+\/mrgreat$/.test(baseUrlInput.value)) {
     toast.warning(t('settings.validServerUrl'))
     return
   }

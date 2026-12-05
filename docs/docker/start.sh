@@ -1,6 +1,6 @@
 #!/bin/bash
 # MulaiJava(docker8003Port)
-java -jar /app/xiaozhi-esp32-api.jar \
+java -jar /app/mrgreat-api.jar \
   --server.port=8003 \
   --spring.datasource.druid.url=${SPRING_DATASOURCE_DRUID_URL} \
   --spring.datasource.druid.username=${SPRING_DATASOURCE_DRUID_USERNAME} \

@@ -1,0 +1,11 @@
+package mrgreat.modules.device.dto;
+
+import lombok.Data;
+
+@Data
+public class DeviceManualAddDTO {
+    private String agentId;
+ private String board; // Perangkat
+ private String appVersion; // 
+ private String macAddress; // MacAlamat
+} 

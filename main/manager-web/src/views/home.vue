@@ -897,20 +897,20 @@ export default {
 }
 
 .delete-agent-confirm {
-  background: linear-gradient(to right, #4a7cfd, #8154fc);
+  background: var(--color-brand);
   border: none;
 }
 
 .delete-agent-confirm:hover,
 .delete-agent-confirm:focus {
-  background: linear-gradient(to right, #4a7cfd, #8154fc);
+  background: var(--color-brand);
   opacity: 0.88;
 }
 
 .delete-agent-confirm.is-disabled,
 .delete-agent-confirm.is-disabled:hover,
 .delete-agent-confirm.is-disabled:focus {
-  background: linear-gradient(to right, #4a7cfd, #8154fc);
+  background: var(--color-brand);
   border: none;
   opacity: 0.45;
 }

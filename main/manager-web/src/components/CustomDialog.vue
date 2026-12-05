@@ -229,12 +229,12 @@ export default {
   }
 
   .el-button--primary {
-    background: linear-gradient(to right, #4a7cfd, #8154fc);
+    background: var(--color-brand);
     border: none;
 
     &:hover,
     &:focus {
-      background: linear-gradient(to right, #4a7cfd, #8154fc);
+      background: var(--color-brand);
       opacity: 0.85;
     }
   }

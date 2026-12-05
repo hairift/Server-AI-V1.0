@@ -14,9 +14,9 @@ server:
   # Port HTTP untuk endpoint OTA dan Vision API
   http_port: 8003
   # URL WebSocket yang dikirim ke perangkat ESP32 saat OTA
-  # Contoh lokal: ws://192.168.1.100:8000/mrgreat/v1/ (kompatibel juga dengan /xiaozhi/v1/)
+  # Contoh lokal: ws://192.168.1.100:8000/mrgreat/v1/ (kompatibel juga dengan /mrgreat/v1/)
   # Contoh domain/SSL (Hostinger/VPS): wss://domainanda.com/mrgreat/v1/
-  websocket: ws://your-ip-or-domain:8000/xiaozhi/v1/
+  websocket: ws://your-ip-or-domain:8000/mrgreat/v1/
   # URL endpoint analisis visual (MCP Vision)
   vision_explain: http://your-ip-or-domain:8003/mcp/vision/explain
   # Zona waktu Indonesia Barat (WIB = +7)
@@ -66,8 +66,8 @@ exit_commands:
   - "exit"
   - "bye"
 
-# Parameter protokol komunikasi audio ESP32 (kompatibel penuh dengan firmware MrGreat & Xiaozhi)
-xiaozhi:
+# Parameter protokol komunikasi audio ESP32 (kompatibel penuh dengan firmware MrGreat & MrGreat)
+mrgreat:
   type: hello
   version: 1
   transport: websocket

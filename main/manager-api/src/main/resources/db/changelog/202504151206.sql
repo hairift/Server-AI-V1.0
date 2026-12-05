@@ -20,7 +20,7 @@ INSERT INTO `ai_tts_voice` VALUES
 -- PenggunaDaftarParameter
 delete from `sys_params` where  id in (103,104);
 INSERT INTO `sys_params` (id, param_code, param_value, value_type, param_type, remark) VALUES (103, 'server.allow_user_register', 'false', 'boolean', 1, 'Daftar');
-INSERT INTO `sys_params` (id, param_code, param_value, value_type, param_type, remark) VALUES (104, 'server.fronted_url', 'http://xiaozhi.server.com', 'string', 1, 'CaptchaAlamat');
+INSERT INTO `sys_params` (id, param_code, param_value, value_type, param_type, remark) VALUES (104, 'server.fronted_url', 'http://mrgreat.server.com', 'string', 1, 'CaptchaAlamat');
 
 -- CosyVoiceSiliconflowSuara
 delete from `ai_tts_voice` where tts_model_id = 'TTS_CosyVoiceSiliconflow';

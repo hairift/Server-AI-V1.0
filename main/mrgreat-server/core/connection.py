@@ -239,7 +239,7 @@ class ConnectionHandler:
             # MulaiAECCacheTugas
             self._aec_cache_cleanup_task = asyncio.create_task(self._check_aec_cache_expiry())
 
-            self.welcome_msg = self.config["xiaozhi"]
+            self.welcome_msg = self.config["mrgreat"]
             self.welcome_msg["session_id"] = self.session_id
 
             # Konfigurasi

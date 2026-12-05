@@ -405,7 +405,7 @@ export default {
 }
 
 .btn-search {
-  background: linear-gradient(135deg, #6b8cff, #a966ff);
+  background: var(--color-brand);
   border: none;
   color: white;
 }

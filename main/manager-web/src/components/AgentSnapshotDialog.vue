@@ -2242,13 +2242,13 @@ export default {
 
 .snapshot-footer-confirm {
   border: none;
-  background: linear-gradient(to right, #4a7cfd, #8154fc);
+  background: var(--color-brand);
   color: #fff;
 
   &:hover,
   &:focus {
     border-color: transparent;
-    background: linear-gradient(to right, #4a7cfd, #8154fc);
+    background: var(--color-brand);
     color: #fff;
     box-shadow: 0 2px 8px rgba(74, 124, 253, 0.3);
     transform: translateY(-2px);
@@ -2259,7 +2259,7 @@ export default {
   &.is-disabled:hover,
   &.is-disabled:focus {
     border-color: transparent;
-    background: linear-gradient(to right, #a0b4fd, #b8a4fd);
+    background: var(--color-brand);
     color: rgba(255, 255, 255, 0.6);
     box-shadow: none;
     transform: none;

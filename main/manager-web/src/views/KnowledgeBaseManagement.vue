@@ -928,7 +928,7 @@ export default {
     color: #2f5bff;
   }
   &.purple {
-    background: linear-gradient(135deg, #ede8ff, #dcd4ff);
+    background: var(--color-brand);
     color: #6a5cff;
   }
   &.green {

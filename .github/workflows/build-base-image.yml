@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'main/xiaozhi-server/requirements.txt'
+      - 'main/mrgreat-server/requirements.txt'
       - 'Dockerfile-server-base'
       - '.github/workflows/build-base-image.yml'
 
@@ -47,3 +47,4 @@ jobs:
         run: |
           echo "✅ Base image built and pushed successfully!"
           echo "📦 Tag: ghcr.io/${{ github.repository }}:server-base"
+

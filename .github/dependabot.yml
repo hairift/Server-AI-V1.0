@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: /main/xiaozhi-server
+    directory: /main/mrgreat-server
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -40,3 +40,4 @@ updates:
       - dependency-name: "numpy"
       - dependency-name: "portalocker"
       - dependency-name: "websockets"
+

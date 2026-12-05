@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   python:
-    name: Python (xiaozhi-server)
+    name: Python (mrgreat-server)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,43 +19,35 @@ jobs:
         with:
           python-version: '3.10'
           cache: 'pip'
-          cache-dependency-path: 'main/xiaozhi-server/requirements.txt'
+          cache-dependency-path: 'main/mrgreat-server/requirements.txt'
       - name: Install system dependencies
         run: |
-          # opuslib_next 是 ctypes 绑定，pip 装上的是纯 Python 包，真正的编解码
-          # 靠系统里的 libopus.so。runner 上默认没有，import 会失败，音频相关的
-          # 用例直接报错。正式镜像 Dockerfile-server-base 里也是装 libopus0 的
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libopus0
       - name: Install dependencies
-        working-directory: main/xiaozhi-server
+        working-directory: main/mrgreat-server
         run: |
           pip install -r requirements.txt
           pip install pytest pytest-asyncio freezegun
       - name: Prepare test config
-        working-directory: main/xiaozhi-server
+        working-directory: main/mrgreat-server
         run: |
-          # config/settings.py 在 import 期就要这个文件，缺了整套用例连收集都过不去。
-          # data/ 在 .gitignore 里，只能由这一步现造
           mkdir -p data
           printf '{}\n' > data/.config.yaml
       - name: Run tests
-        working-directory: main/xiaozhi-server
+        working-directory: main/mrgreat-server
         run: |
-          # Edge TTS 那条要连微软公网，runner 的出口 IP 会被风控挡掉，先排除。
-          # 根治办法是给它打 live 标记，让 mock 模式下自动不收（另开一条改）
           pytest tests/ -v -k "not test_tts_text_to_speak_writes_file"
 
   java:
     name: Java (manager-api)
     runs-on: ubuntu-latest
-    # 三个 @SpringBootTest 要真连 MySQL 和 Redis，空库即可，Liquibase 会自己建表
     services:
       mysql:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: 123456
-          MYSQL_DATABASE: xiaozhi_esp32_server
+          MYSQL_DATABASE: mrgreat_esp32_server
         ports:
           - 3306:3306
         options: >-
@@ -84,8 +76,6 @@ jobs:
         run: mvn -B test -DskipTests=false -DfailIfNoTests=false
       - name: Check the integration tests really ran
         working-directory: main/manager-api
-        # 守卫在依赖不齐时会把整类集成测试跳过，这里盯一下它们有没有真跑，
-        # 免得门禁被悄悄掏空
         run: bash scripts/check-integration-tests.sh
 
   web:
