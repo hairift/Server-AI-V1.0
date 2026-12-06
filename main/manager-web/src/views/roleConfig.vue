@@ -62,7 +62,12 @@
                 <el-button class="reset-btn" @click="resetConfig">{{
                   $t("roleConfig.reset")
                 }}</el-button>
-                <button class="custom-close-btn" @click="goToHome">×</button>
+                <button type="button" class="custom-close-btn" @click="goToHome" aria-label="Tutup">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
               </div>
             </div>
             <div class="divider"></div>
@@ -109,7 +114,7 @@
                       </template>
                       <div style="display: flex; align-items: center; justify-content: space-between;">
                         <span style="color: #606266; font-size: 13px;">
-                          {{ $t('roleConfig.contextProviderSuccess', { count: currentContextProviders.length }) }}<a href="https://github.com/xinnan-tech/mrgreat-server/blob/main/docs/context-provider-integration.md" target="_blank" class="doc-link">{{ $t('roleConfig.contextProviderDocLink') }}</a>
+                          {{ $t('roleConfig.contextProviderSuccess', { count: currentContextProviders.length }) }}<a href="https://github.com/hairift/Server-AI-V1.0/blob/main/docs/context-provider-integration.md" target="_blank" class="doc-link">{{ $t('roleConfig.contextProviderDocLink') }}</a>
                         </span>
                         <el-button
                           class="edit-function-btn"
@@ -2055,7 +2060,7 @@ export default {
 .header-icon {
   width: 37px;
   height: 37px;
-  background: #5778ff;
+  background: var(--color-brand);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -2128,23 +2133,25 @@ export default {
 }
 
 .template-item {
-  height: 4vh;
+  height: 34px;
   min-width: 60px;
   padding: 0 12px;
   border-radius: 8px;
-  background: #e6ebff;
-  line-height: 4vh;
-  font-weight: 400;
-  font-size: 11px;
+  background: var(--color-brand-soft);
+  line-height: 34px;
+  font-weight: 500;
+  font-size: 12px;
   text-align: center;
-  color: #5778ff;
+  color: var(--color-brand);
+  border: 1px solid var(--color-border);
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
 
 .template-item:hover {
-  background-color: #d0d8ff;
+  background-color: #dce7f7;
+  border-color: var(--color-brand);
 }
 
 .model-select-wrapper {
@@ -2195,12 +2202,12 @@ export default {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #5778ff;
-  font-weight: bold;
+  color: var(--color-brand);
+  font-weight: 700;
   font-size: 12px;
-  margin-right: 8px;
+  margin-right: 6px;
   position: relative;
-  background-color: #e6ebff;
+  background-color: var(--color-brand-soft);
 }
 
 ::v-deep .el-form-item__label {
@@ -2220,44 +2227,51 @@ export default {
 }
 
 .custom-close-btn {
-  position: absolute;
-  top: 25%;
-  right: 0;
-  transform: translateY(-50%);
-  width: 35px;
-  height: 35px;
+  position: static;
+  transform: none;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 2px solid #cfcfcf;
-  background: none;
-  font-size: 30px;
-  font-weight: lighter;
-  color: #cfcfcf;
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-secondary);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   z-index: 1;
   padding: 0;
   outline: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .custom-close-btn:hover {
-  color: #409eff;
-  border-color: #409eff;
+  color: var(--color-brand);
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-soft);
 }
 
 .edit-function-btn {
-  background: #e6ebff;
-  color: #5778ff;
-  border: 1px solid #adbdff;
-  border-radius: 18px;
-  padding: 10px 20px;
-  transition: all 0.3s;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.edit-function-btn:hover {
+  background: #dce7f7;
+  border-color: var(--color-brand);
+  color: var(--color-brand);
 }
 
 .edit-function-btn.active-btn {
-  background: #5778ff;
-  color: white;
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #ffffff;
 }
 
 .chat-history-options {
@@ -2268,23 +2282,23 @@ export default {
 }
 
 .chat-history-options ::v-deep .el-radio-button {
-  border-color: #5778ff;
+  border-color: var(--color-brand);
 }
 
 .chat-history-options ::v-deep .el-radio-button .el-radio-button__inner {
-  color: #5778ff;
-  border-color: #5778ff;
+  color: var(--color-brand);
+  border-color: var(--color-border-strong);
   background-color: transparent;
 }
 
 .chat-history-options ::v-deep .el-radio-button.is-active .el-radio-button__inner {
-  background-color: #5778ff;
-  border-color: #5778ff;
-  color: white;
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #ffffff;
 }
 
 .chat-history-options ::v-deep .el-radio-button .el-radio-button__inner:hover {
-  color: #5778ff;
+  color: var(--color-brand);
 }
 
 .header-actions {
@@ -2309,40 +2323,42 @@ export default {
 }
 
 .header-actions .save-btn {
-  background: #5778ff;
-  color: white;
-  border: none;
-  border-radius: 18px;
-  padding: 8px 16px;
-  height: 32px;
-  font-size: 14px;
+  background: var(--color-brand);
+  color: #ffffff;
+  border: 1px solid var(--color-brand);
+  border-radius: 8px;
+  padding: 0 16px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .header-actions .history-btn {
   background: #ffffff;
-  color: #4d5b7c;
-  border: 1px solid #d8dce8;
-  border-radius: 18px;
-  padding: 8px 16px;
-  height: 32px;
-  font-size: 14px;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 34px;
+  font-size: 13px;
 }
 
 .header-actions .reset-btn {
-  background: #e6ebff;
-  color: #5778ff;
-  border: 1px solid #adbdff;
-  border-radius: 18px;
-  padding: 8px 16px;
-  height: 32px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 34px;
+  font-weight: 600;
 }
 
 .header-actions .custom-close-btn {
   position: static;
   transform: none;
-  width: 32px;
-  height: 32px;
-  margin-left: 8px;
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
 }
 
 .context-provider-item ::v-deep .el-form-item__label {
@@ -2350,8 +2366,9 @@ export default {
 }
 
 .doc-link {
-  color: #5778ff;
+  color: var(--color-brand);
   text-decoration: none;
+  font-weight: 600;
   margin-left: 4px;
 
   &:hover {

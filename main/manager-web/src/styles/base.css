@@ -82,7 +82,23 @@ code,
 .el-button--primary,
 .el-button--success,
 .el-button--danger,
-.el-button--warning {
+.el-button--warning,
+.el-button.btn-search span,
+.el-button.btn-search i,
+.el-button.search-btn span,
+.el-button.search-btn i,
+.el-button.custom-button--confirm span,
+.el-button.custom-button--confirm i,
+.el-button.custom-button--delete span,
+.el-button.custom-button--delete i,
+.el-button.custom-button--add span,
+.el-button.custom-button--add i,
+.el-button--primary span,
+.el-button--primary i,
+.el-button--success span,
+.el-button--success i,
+.el-button--danger span,
+.el-button--danger i {
   color: #FFFFFF !important;
 }
 
@@ -195,4 +211,18 @@ button[class*="create-kb"] {
 .search-btn:hover {
   background-color: var(--color-brand-hover) !important;
   border-color: var(--color-brand-hover) !important;
+}
+
+/* Active item highlight inside HeaderBar dropdown menus (Pengaturan Lain & Kloning Suara) */
+.el-dropdown-menu__item.active-dropdown-item {
+  background-color: var(--color-brand-soft) !important;
+  color: var(--color-brand) !important;
+  font-weight: 700 !important;
+  border-left: 3px solid var(--color-brand) !important;
+  padding-left: 17px !important;
+}
+
+.el-dropdown-menu__item.active-dropdown-item:hover {
+  background-color: #dce7f7 !important;
+  color: var(--color-brand) !important;
 }

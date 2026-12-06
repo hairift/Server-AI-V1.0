@@ -856,7 +856,7 @@ export default {
   'roleConfig.ttsRate': 'Speed',
   'roleConfig.ttsPitch': 'Pitch',
   'roleConfig.ttsAdvanced': 'TTS Parameters',
-  'roleConfig.advancedSettings': 'Pitch pronunciation replacement word',
+  'roleConfig.advancedSettings': 'Voice Settings',
   'roleConfig.volumeHint': '-100=Min, 0=Standard, 100=Max',
   'roleConfig.speedHint': '-100=Slowest, 0=Standard, 100=Fastest',
   'roleConfig.pitchHint': '-100=Lowest, 0=Standard, 100=Highest',

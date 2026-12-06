@@ -50,10 +50,16 @@
             <i class="el-icon-arrow-down" :class="{ 'rotate-down': voiceCloneDropdownVisible }"></i>
           </span>
           <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item @click.native="handleRouter('voiceCloneManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/voice-clone-management' }"
+              @click.native="handleRouter('voiceCloneManagement')"
+            >
               {{ $t("header.voiceCloneManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('voiceResourceManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/voice-resource-management' }"
+              @click.native="handleRouter('voiceResourceManagement')"
+            >
               {{ $t("header.voiceResourceManagement") }}
             </el-dropdown-item>
           </el-dropdown-menu>
@@ -110,31 +116,58 @@
             <i class="el-icon-arrow-down" :class="{ 'rotate-down': paramDropdownVisible }"></i>
           </span>
           <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item @click.native="handleRouter('paramManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/params-management' }"
+              @click.native="handleRouter('paramManagement')"
+            >
               {{ $t("header.paramManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('userManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/user-management' }"
+              @click.native="handleRouter('userManagement')"
+            >
               {{ $t("header.userManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('otaManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/ota-management' }"
+              @click.native="handleRouter('otaManagement')"
+            >
               {{ $t("header.otaManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('dictManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/dict-management' }"
+              @click.native="handleRouter('dictManagement')"
+            >
               {{ $t("header.dictManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('providerManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/provider-management' }"
+              @click.native="handleRouter('providerManagement')"
+            >
               {{ $t("header.providerManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('agentTemplate')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/agent-template-management' }"
+              @click.native="handleRouter('agentTemplate')"
+            >
               {{ $t("header.agentTemplate") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('replacementWordManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/replacement-word-management' }"
+              @click.native="handleRouter('replacementWordManagement')"
+            >
               {{ $t("header.replacementWordManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('serverSideManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/server-side-management' }"
+              @click.native="handleRouter('serverSideManagement')"
+            >
               {{ $t("header.serverSideManagement") }}
             </el-dropdown-item>
-            <el-dropdown-item @click.native="handleRouter('featureManagement')">
+            <el-dropdown-item
+              :class="{ 'active-dropdown-item': $route.path === '/feature-management' }"
+              @click.native="handleRouter('featureManagement')"
+            >
               {{ $t("header.featureManagement") }}
             </el-dropdown-item>
           </el-dropdown-menu>
@@ -168,6 +201,7 @@
 </template>
 
 <script>
+import Api from "@/apis/api";
 import i18n, { changeLanguage } from "@/i18n";
 import featureManager from "@/utils/featureManager"; // 
 import { mapActions, mapState } from "vuex";
@@ -258,7 +292,13 @@ export default {
     },
   },
   async mounted() {
- // featureManagerInisialisasiMuatStatus
+    if (localStorage.getItem("token") && !this.userInfo?.id) {
+      Api.user.getUserInfo(({ data }) => {
+        if (data?.code === 0 && data.data) {
+          this.$store.commit("setUserInfo", data.data);
+        }
+      });
+    }
     await this.loadFeatureStatus();
   },
   methods: {

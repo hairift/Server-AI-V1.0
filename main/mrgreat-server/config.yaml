@@ -266,8 +266,8 @@ LLM:
   # [Gratis] Ptero AI (https://ptero.pro/) — OpenAI-compatible
   PteroAILLM:
     type: openai
-    base_url: https://ptero.pro/v1
-    model_name: gpt-4o-mini
+    base_url: https://ptero.pro/wp-json/mlp/v1
+    model_name: agnes-2.5-flash:agnes
     api_key: "your_ptero_ai_api_key"
     temperature: 0.7
     max_tokens: 500
@@ -285,7 +285,7 @@ LLM:
   OpenRouterLLM:
     type: openai
     base_url: https://openrouter.ai/api/v1
-    model_name: meta-llama/llama-3.3-70b-instruct:free
+    model_name: openrouter/free
     api_key: "sk-or-your_openrouter_api_key"
     temperature: 0.7
     max_tokens: 500
@@ -294,7 +294,7 @@ LLM:
   NvidiaNIMLLM:
     type: openai
     base_url: https://integrate.api.nvidia.com/v1
-    model_name: meta/llama-3.1-70b-instruct
+    model_name: nvidia/nemotron-3.5-bolt-e4b
     api_key: "nvapi-your_nvidia_nim_key"
     temperature: 0.7
     max_tokens: 500
@@ -395,7 +395,7 @@ TTS:
     base_url: https://api.elevenlabs.io/v1
     api_key: "your_elevenlabs_api_key"
     model_id: eleven_flash_v2_5
-    voice: 21m00Tcm4TlvDq8ikWAM
+    voice: pNInz6obpgDQGcFmaJgB
     format: mp3
     stability: 0.5
     similarity_boost: 0.75

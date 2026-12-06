@@ -141,7 +141,11 @@ function sendRequest() {
                     }
 
                     if (this._sucCallback) {
-                        this._sucCallback(res)
+                        try {
+                            this._sucCallback(res)
+                        } catch (cbErr) {
+                            console.error('Callback error on', this._url, cbErr)
+                        }
                     }
                 }).catch((res) => {
  // GagalRespons
