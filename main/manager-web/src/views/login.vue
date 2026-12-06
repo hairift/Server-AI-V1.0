@@ -270,26 +270,28 @@ export default {
       if (!this.validateInput(this.form.captcha, 'login.requiredCaptcha')) {
         return;
       }
- // Kata Sandi
       let encryptedPassword;
-      try {
- // CaptchaKata Sandi
-        const captchaAndPassword = this.form.captcha + this.form.password;
-        encryptedPassword = sm2Encrypt(this.sm2PublicKey, captchaAndPassword);
-      } catch (error) {
-        console.error("Enkripsi kata sandi gagal:", error);
-        showDanger(this.$t('sm2.encryptionFailed'));
-        return;
+      if (this.sm2PublicKey && this.sm2PublicKey.trim()) {
+        try {
+          const captchaAndPassword = this.form.captcha + this.form.password;
+          encryptedPassword = sm2Encrypt(this.sm2PublicKey, captchaAndPassword);
+        } catch (error) {
+          console.error("Enkripsi kata sandi gagal:", error);
+          showDanger(this.$t('sm2.encryptionFailed'));
+          return;
+        }
+      } else {
+        encryptedPassword = this.form.password;
       }
 
       const plainUsername = this.form.username;
 
       this.form.captchaId = this.captchaUuid;
 
- // 
       const loginData = {
         username: plainUsername,
         password: encryptedPassword,
+        captcha: this.form.captcha,
         captchaId: this.form.captchaId
       };
 
@@ -301,9 +303,7 @@ export default {
           this.getUserInfo();
         },
         (err) => {
- // Pesan
- let errorMessage = err.data.msg || "MasukGagal";
-
+          const errorMessage = (err && err.data && err.data.msg) || (err && err.msg) || "Masuk gagal";
           showDanger(errorMessage);
         }
       );

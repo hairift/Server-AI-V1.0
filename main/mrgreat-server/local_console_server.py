@@ -414,6 +414,72 @@ class MrGreatConsoleHandler(http.server.SimpleHTTPRequestHandler):
                 })
             return self._send_json({"code": 0, "msg": "success", "data": {"total": len(items), "list": items}})
 
+        # 6b. Model provider field definitions (for Add/Edit Model popup)
+        m_prov = re.match(r"^/models/([^/]+)/provideTypes$", api_path)
+        if m_prov:
+            mtype = m_prov.group(1).upper()
+            schemas = {
+                "LLM": [
+                    {"id": "p_openai", "modelType": "LLM", "providerCode": "openai", "name": "OpenAI-Compatible (Ptero AI / Groq / OpenRouter / NVIDIA NIM / OpenAI / Claude / vLLM / LM Studio)", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"model_name","label":"Nama Model","type":"string"},{"key":"api_key","label":"API Key","type":"string"},{"key":"temperature","label":"Temperature","type":"number"},{"key":"max_tokens","label":"Max Tokens","type":"number"}])},
+                    {"id": "p_gemini", "modelType": "LLM", "providerCode": "gemini", "name": "Google Gemini [Gratis/Berbayar]", "fields": json.dumps([{"key":"model_name","label":"Nama Model","type":"string"},{"key":"api_key","label":"API Key","type":"string"}])},
+                    {"id": "p_ollama", "modelType": "LLM", "providerCode": "ollama", "name": "Ollama [Offline]", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"model_name","label":"Nama Model","type":"string"}])},
+                ],
+                "TTS": [
+                    {"id": "p_edge", "modelType": "TTS", "providerCode": "edge", "name": "Edge TTS [Gratis]", "fields": json.dumps([{"key":"voice","label":"ID Suara (id-ID-GadisNeural / id-ID-ArdiNeural)","type":"string"},{"key":"output_dir","label":"Direktori Output","type":"string"}])},
+                    {"id": "p_supertonic", "modelType": "TTS", "providerCode": "supertonic", "name": "Supertonic TTS [Gratis/Offline]", "fields": json.dumps([{"key":"api_url","label":"API URL","type":"string"},{"key":"voice","label":"ID Suara","type":"string"},{"key":"lang","label":"Bahasa (id/en)","type":"string"},{"key":"speed","label":"Kecepatan","type":"number"}])},
+                    {"id": "p_elevenlabs", "modelType": "TTS", "providerCode": "elevenlabs", "name": "ElevenLabs TTS & Clone [Berbayar]", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"api_key","label":"API Key","type":"string"},{"key":"model_id","label":"Model ID","type":"string"},{"key":"voice","label":"Voice ID","type":"string"}])},
+                    {"id": "p_openaitts", "modelType": "TTS", "providerCode": "openai", "name": "OpenAI TTS [Berbayar]", "fields": json.dumps([{"key":"api_url","label":"API URL","type":"string"},{"key":"api_key","label":"API Key","type":"string"},{"key":"model","label":"Model","type":"string"},{"key":"voice","label":"Suara","type":"string"}])},
+                    {"id": "p_fishspeech", "modelType": "TTS", "providerCode": "fishspeech", "name": "Fish Speech Voice Clone [Gratis/Offline]", "fields": json.dumps([{"key":"api_url","label":"API URL","type":"string"},{"key":"reference_id","label":"Reference ID","type":"string"}])},
+                ],
+                "ASR": [
+                    {"id": "p_groqasr", "modelType": "ASR", "providerCode": "openai", "name": "Groq Whisper / OpenAI Whisper", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"api_key","label":"API Key","type":"string"},{"key":"model_name","label":"Model","type":"string"},{"key":"language","label":"Kode Bahasa (id/en)","type":"string"}])},
+                    {"id": "p_deepgram", "modelType": "ASR", "providerCode": "deepgram", "name": "Deepgram Nova-2 [Berbayar]", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"api_key","label":"API Key","type":"string"},{"key":"model_name","label":"Model","type":"string"},{"key":"language","label":"Kode Bahasa (id/en)","type":"string"}])},
+                    {"id": "p_sherpa", "modelType": "ASR", "providerCode": "sherpa_onnx_local", "name": "Sherpa-ONNX Lokal [Offline]", "fields": json.dumps([{"key":"model_dir","label":"Direktori Model","type":"string"}])},
+                ],
+                "VAD": [{"id": "p_silero", "modelType": "VAD", "providerCode": "silero", "name": "Silero VAD [Offline]", "fields": json.dumps([{"key":"threshold","label":"Threshold","type":"number"},{"key":"min_silence_duration_ms","label":"Min Silence (ms)","type":"number"}])}],
+                "VLLM": [{"id": "p_vllm", "modelType": "VLLM", "providerCode": "openai", "name": "Gemini / Groq / OpenAI Vision", "fields": json.dumps([{"key":"base_url","label":"Base URL","type":"string"},{"key":"model_name","label":"Model","type":"string"},{"key":"api_key","label":"API Key","type":"string"}])}],
+                "INTENT": [{"id": "p_fc", "modelType": "Intent", "providerCode": "function_call", "name": "Function Call & UCIC RAG", "fields": json.dumps([])}],
+                "MEMORY": [{"id": "p_mem", "modelType": "Memory", "providerCode": "mem_local_short", "name": "Memori Lokal Ringkas", "fields": json.dumps([])}],
+                "RAG": [{"id": "p_rag", "modelType": "RAG", "providerCode": "ucic_rag", "name": "UCIC Campus Hybrid RAG", "fields": json.dumps([{"key":"default_dataset","label":"Dataset Default","type":"string"},{"key":"custom_dir","label":"Direktori Dokumen","type":"string"}])}],
+            }
+            return self._send_json({"code": 0, "msg": "success", "data": schemas.get(mtype, schemas["LLM"])})
+
+        # 6c. Single model detail GET /models/{id}
+        m_mod = re.match(r"^/models/([^/]+)$", api_path)
+        if m_mod and m_mod.group(1) not in ("list", "names", "llm_models", "tts_models", "provider"):
+            mid = m_mod.group(1)
+            conn = _db()
+            r = conn.execute("SELECT * FROM models WHERE id = ?", (mid,)).fetchone()
+            conn.close()
+            if r:
+                return self._send_json({
+                    "code": 0, "msg": "success",
+                    "data": {
+                        "id": r["id"], "modelType": r["model_type"], "modelCode": r["model_code"],
+                        "modelName": r["model_name"], "provideCode": r["provide_code"],
+                        "isDefault": r["is_default"], "isEnabled": r["is_enabled"],
+                        "configJson": json.loads(r["config_json"] or "{}"),
+                        "docLink": r["doc_link"], "remark": r["remark"], "sort": r["sort"],
+                    },
+                })
+
+        # 6d. Agent templates
+        if api_path == "/agent/template":
+            return self._send_json({
+                "code": 0, "msg": "success",
+                "data": [
+                    {
+                        "id": "tpl_ucic", "agentName": "MrGreat (Asisten Kampus UCIC)",
+                        "systemPrompt": "Kamu adalah MrGreat, asisten AI suara pintar dari Universitas Catur Insan Cendekia (UCIC) Cirebon yang dikembangkan oleh Muhammad Arif Triyana.",
+                        "asrModelId": "ASR_GroqWhisperASR", "vadModelId": "VAD_SileroVAD",
+                        "llmModelId": "LLM_PteroAILLM", "vllmModelId": "VLLM_GeminiVLLM",
+                        "ttsModelId": "TTS_EdgeTTS", "ttsVoiceId": "TTS_EdgeTTS_ID_01",
+                        "memModelId": "Memory_mem_local_short", "intentModelId": "Intent_function_call",
+                        "langCode": "id", "language": "Bahasa Indonesia",
+                    }
+                ],
+            })
+
         # 7. Model names dropdown
         if api_path == "/models/names":
             mtype = (qs.get("modelType") or ["LLM"])[0]
@@ -487,10 +553,15 @@ class MrGreatConsoleHandler(http.server.SimpleHTTPRequestHandler):
 
         body = self._read_json()
 
-        # Login (accepts Admin@123456 / User@123456)
+        # Login (accepts Admin@123456 / User@123456 + validates captcha case-insensitively)
         if api_path == "/user/login":
             uname = (body.get("username") or body.get("mobile") or "").strip()
             pwd = (body.get("password") or "").strip()
+            cap_id = (body.get("captchaId") or "").strip()
+            cap_val = (body.get("captcha") or "").strip()
+            if cap_id and cap_id in CAPTCHAS and cap_val:
+                if CAPTCHAS[cap_id].lower() != cap_val.lower():
+                    return self._send_json({"code": 400, "msg": "Kode captcha tidak sesuai, silakan coba lagi"})
             conn = _db()
             user = conn.execute("SELECT * FROM users WHERE username = ?", (uname,)).fetchone()
             conn.close()
@@ -507,6 +578,11 @@ class MrGreatConsoleHandler(http.server.SimpleHTTPRequestHandler):
         if api_path == "/user/register":
             uname = (body.get("username") or "").strip()
             pwd = (body.get("password") or "").strip()
+            cap_id = (body.get("captchaId") or "").strip()
+            cap_val = (body.get("captcha") or "").strip()
+            if cap_id and cap_id in CAPTCHAS and cap_val:
+                if CAPTCHAS[cap_id].lower() != cap_val.lower():
+                    return self._send_json({"code": 400, "msg": "Kode captcha tidak sesuai, silakan coba lagi"})
             if not uname or not pwd:
                 return self._send_json({"code": 400, "msg": "Nama pengguna dan kata sandi wajib diisi"})
             conn = _db()
@@ -520,7 +596,33 @@ class MrGreatConsoleHandler(http.server.SimpleHTTPRequestHandler):
                 conn.close()
                 return self._send_json({"code": 400, "msg": "Nama pengguna sudah terdaftar"})
             conn.close()
-            return self._send_json({"code": 0, "msg": "Pendaftaran berhasil"})
+            return self._send_json({"code": 0, "msg": "Pendaftaran berhasil! Silakan masuk dengan akun Anda."})
+
+        # Add Model Config POST /models/{modelType}/{provideCode}
+        m_addmod = re.match(r"^/models/([^/]+)/([^/]+)$", api_path)
+        if m_addmod:
+            mtype, pcode = m_addmod.group(1), m_addmod.group(2)
+            mid = body.get("id") or f"{mtype}_{uuid.uuid4().hex[:8]}"
+            conn = _db()
+            conn.execute(
+                "INSERT OR REPLACE INTO models (id, model_type, model_code, model_name, provide_code, is_default, is_enabled, config_json, doc_link, remark, sort) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (mid, mtype, body.get("modelCode", mid), body.get("modelName", mid), pcode, int(body.get("isDefault", 0)), int(body.get("isEnabled", 1)), json.dumps(body.get("configJson", {})), body.get("docLink", ""), body.get("remark", ""), int(body.get("sort", 10))),
+            )
+            conn.commit()
+            conn.close()
+            return self._send_json({"code": 0, "msg": "Model berhasil ditambahkan", "data": {"id": mid}})
+
+        # Create Knowledge Base Dataset
+        if api_path == "/datasets":
+            did = f"kb_{uuid.uuid4().hex[:8]}"
+            conn = _db()
+            conn.execute(
+                "INSERT INTO datasets (id, name, description, status, created_at) VALUES (?, ?, ?, 1, ?)",
+                (did, body.get("name", "Basis Pengetahuan Baru"), body.get("description", ""), _now_str()),
+            )
+            conn.commit()
+            conn.close()
+            return self._send_json({"code": 0, "msg": "success", "data": {"id": did, "datasetId": did}})
 
         # Create Agent
         if api_path == "/agent":
@@ -568,6 +670,32 @@ class MrGreatConsoleHandler(http.server.SimpleHTTPRequestHandler):
             conn.commit()
             conn.close()
             return self._send_json({"code": 0, "msg": "success"})
+
+        # Edit Model Config PUT /models/{modelType}/{provideCode}/{id}
+        m_edmod = re.match(r"^/models/([^/]+)/([^/]+)/([^/]+)$", api_path or "")
+        if m_edmod:
+            mtype, pcode, mid = m_edmod.group(1), m_edmod.group(2), m_edmod.group(3)
+            conn = _db()
+            conn.execute(
+                "UPDATE models SET model_name=COALESCE(?,model_name), model_code=COALESCE(?,model_code), config_json=COALESCE(?,config_json), remark=COALESCE(?,remark), doc_link=COALESCE(?,doc_link) WHERE id=?",
+                (body.get("modelName"), body.get("modelCode"), json.dumps(body["configJson"]) if "configJson" in body else None, body.get("remark"), body.get("docLink"), mid),
+            )
+            conn.commit()
+            conn.close()
+            return self._send_json({"code": 0, "msg": "Konfigurasi model berhasil disimpan"})
+
+        # Change Password PUT /user/change-password
+        if api_path == "/user/change-password":
+            u = self._current_user()
+            old_p = body.get("password", "")
+            new_p = body.get("newPassword", "")
+            if u.get("password") != old_p:
+                return self._send_json({"code": 400, "msg": "Kata sandi lama tidak sesuai"})
+            conn = _db()
+            conn.execute("UPDATE users SET password=? WHERE id=?", (new_p, u["id"]))
+            conn.commit()
+            conn.close()
+            return self._send_json({"code": 0, "msg": "Kata sandi berhasil diperbarui"})
 
         # Set default model / toggle enabled
         m_def = re.match(r"^/models/default/([^/]+)$", api_path or "")

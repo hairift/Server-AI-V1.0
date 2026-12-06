@@ -197,7 +197,7 @@ export default {
           this.captchaUrl = URL.createObjectURL(blob);
 
         } else {
-          console.error('Captcha gagal dimuat:', error);
+          console.error('Captcha gagal dimuat:', res);
           showDanger(this.$t('register.captchaLoadFailed'));
         }
       });
@@ -287,16 +287,18 @@ export default {
       if (!this.validateInput(this.form.captcha, this.$t('register.requiredCaptcha'))) {
         return;
       }
- // 
       let encryptedPassword;
-      try {
- // CaptchaKata Sandi
-        const captchaAndPassword = this.form.captcha + this.form.password;
-        encryptedPassword = sm2Encrypt(this.sm2PublicKey, captchaAndPassword);
-      } catch (error) {
-        console.error("Enkripsi kata sandi gagal:", error);
-        showDanger(this.$t('sm2.encryptionFailed'));
-        return;
+      if (this.sm2PublicKey && this.sm2PublicKey.trim()) {
+        try {
+          const captchaAndPassword = this.form.captcha + this.form.password;
+          encryptedPassword = sm2Encrypt(this.sm2PublicKey, captchaAndPassword);
+        } catch (error) {
+          console.error("Enkripsi kata sandi gagal:", error);
+          showDanger(this.$t('sm2.encryptionFailed'));
+          return;
+        }
+      } else {
+        encryptedPassword = this.form.password;
       }
 
       let plainUsername;
@@ -306,10 +308,10 @@ export default {
         plainUsername = this.form.username;
       }
 
- // DaftarData
       const registerData = {
         username: plainUsername,
         password: encryptedPassword,
+        captcha: this.form.captcha,
         captchaId: this.form.captchaId,
         mobileCaptcha: this.form.mobileCaptcha
       };
