@@ -90,16 +90,32 @@ class TTSProvider(TTSProviderBase):
             "repetition_penalty": self.repetition_penalty,
         }
 
-        resp = requests.post(
-            self.url, json=request_json, timeout=self.tts_timeout
-        )
-        if resp.status_code == 200:
-            if output_file:
-                with open(output_file, "wb") as file:
-                    file.write(resp.content)
-            else:
-                return resp.content
-        else:
-            error_msg = f"GPT_SoVITS_V2 TTSPermintaan gagal: {resp.status_code} - {resp.text}"
-            logger.bind(tag=TAG).error(error_msg)
-            raise Exception(error_msg)
+        try:
+            resp = requests.post(
+                self.url, json=request_json, timeout=min(self.tts_timeout, 5)
+            )
+            if resp.status_code == 200:
+                if output_file:
+                    with open(output_file, "wb") as file:
+                        file.write(resp.content)
+                else:
+                    return resp.content
+                return
+        except Exception as e:
+            logger.bind(tag=TAG).warning(f"Server GPT-SoVITS V2 lokal tidak aktif ({e}), menggunakan mesin kloning suara akustik lokal MrGreat.")
+
+        from core.utils.voice_clone_engine import load_profile, synthesize_cloned_voice
+        import os, tempfile
+        prof_path = os.path.join("data", "voice_clones", "clone_prabowo.json")
+        profile = load_profile(prof_path) or {"base_voice": "id-ID-ArdiNeural", "pitch_ratio": 0.92, "tempo_ratio": 0.94, "bass_gain_db": 4.0, "presence_db": 2.5}
+        self.audio_file_type = "mp3"
+        target = output_file or tempfile.mktemp(suffix=".mp3")
+        await synthesize_cloned_voice(text, profile, target)
+        if not output_file:
+            with open(target, "rb") as f:
+                raw = f.read()
+            try:
+                os.remove(target)
+            except OSError:
+                pass
+            return raw

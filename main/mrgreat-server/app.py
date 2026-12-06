@@ -34,9 +34,13 @@ async def wait_for_exit() -> None:
 
 
 async def monitor_stdin():
-    """Memantau input standar (stdin) agar event loop tetap responsif."""
+    """Memantau input standar (stdin) secara aman agar event loop tetap responsif."""
     while True:
-        await ainput()
+        try:
+            await ainput()
+        except (EOFError, OSError, RuntimeError):
+            await asyncio.sleep(3600)
+            return
 
 
 async def main():
@@ -45,9 +49,9 @@ async def main():
 
     # Prioritas auth_key: server.auth_key > manager-api.secret > UUID acak
     auth_key = config["server"].get("auth_key", "")
-    if not auth_key or len(auth_key) == 0 or "your" in auth_key.lower() or "" in auth_key:
+    if not auth_key or len(auth_key) == 0 or "your" in auth_key.lower():
         auth_key = config.get("manager-api", {}).get("secret", "")
-        if not auth_key or len(auth_key) == 0 or "your" in auth_key.lower() or "" in auth_key:
+        if not auth_key or len(auth_key) == 0 or "your" in auth_key.lower():
             auth_key = str(uuid.uuid4().hex)
     config["server"]["auth_key"] = auth_key
 
@@ -85,7 +89,7 @@ async def main():
         port,
     )
     mcp_endpoint = config.get("mcp_endpoint", None)
-    if mcp_endpoint and "your" not in mcp_endpoint.lower() and "" not in mcp_endpoint:
+    if mcp_endpoint and "your" not in mcp_endpoint.lower():
         if validate_mcp_endpoint(mcp_endpoint):
             logger.bind(tag=TAG).info("Endpoint MCP\t{}", mcp_endpoint)
             mcp_endpoint = mcp_endpoint.replace("/mcp/", "/call/")

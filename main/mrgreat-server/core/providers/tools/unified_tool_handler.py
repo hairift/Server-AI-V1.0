@@ -88,7 +88,7 @@ class UnifiedToolHandler:
 
             if (
                 mcp_endpoint_url
-                and "" not in mcp_endpoint_url
+                and "your" not in mcp_endpoint_url.lower()
                 and mcp_endpoint_url != "null"
             ):
                 self.logger.info(f"sedang InisialisasiMCP: {mcp_endpoint_url}")

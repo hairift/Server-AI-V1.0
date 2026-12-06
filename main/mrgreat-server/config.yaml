@@ -178,7 +178,7 @@ end_prompt:
 # =====================================================================================
 selected_module:
   VAD: SileroVAD
-  ASR: GroqWhisperASR
+  ASR: FasterWhisperLocalASR
   LLM: PteroAILLM
   VLLM: GeminiVLLM
   TTS: EdgeTTS
@@ -220,6 +220,15 @@ VAD:
 # PENYEDIA ASR / SPEECH-TO-TEXT (INDONESIA & INGGRIS)
 # =====================================================================================
 ASR:
+  # [Gratis / Offline] Faster-Whisper Lokal — Akurasi tinggi Bahasa Indonesia & Inggris tanpa API Key
+  FasterWhisperLocalASR:
+    type: faster_whisper_local
+    model_size: base
+    language: id
+    device: cpu
+    compute_type: int8
+    output_dir: tmp/
+
   # [Gratis] Groq Whisper Turbo — Sangat cepat & akurat untuk Bahasa Indonesia dan Inggris
   GroqWhisperASR:
     type: openai
@@ -378,11 +387,11 @@ TTS:
     voice: id-ID-GadisNeural
     output_dir: tmp/
 
-  # [Gratis / Offline] Supertonic TTS — Sintesis suara cepat lokal/HTTP
+  # [Gratis / Offline] Supertonic TTS — Sintesis suara cepat ONNX lokal Bahasa Indonesia & Inggris
   SupertonicTTS:
     type: supertonic
-    api_url: http://127.0.0.1:8080/tts
-    voice: M1
+    api_url: local
+    voice: F1
     lang: id
     speed: 1.05
     steps: 5

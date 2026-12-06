@@ -14,7 +14,7 @@ logger = setup_logging()
 
 async def connect_mcp_endpoint(mcp_endpoint_url: str, conn=None) -> MCPEndpointClient:
     """KoneksiMCP"""
-    if not mcp_endpoint_url or "" in mcp_endpoint_url or mcp_endpoint_url == "null":
+    if not mcp_endpoint_url or "your" in mcp_endpoint_url.lower() or mcp_endpoint_url == "null":
         return None
 
     try:

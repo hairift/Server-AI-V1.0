@@ -84,7 +84,16 @@ class LLMProvider(LLMProviderBase):
         model_key_msg = check_model_key("LLM", self.api_key)
         if model_key_msg:
             logger.bind(tag=TAG).error(model_key_msg)
-        self.client = openai.OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=custom_timeout)
+        self.client = openai.OpenAI(
+            api_key=self.api_key,
+            base_url=self.base_url,
+            timeout=custom_timeout,
+            default_headers={
+                "User-Agent": "MrGreat-UCIC-Server/1.0",
+                "HTTP-Referer": "https://ucic.ac.id",
+                "X-Title": "MrGreat UCIC",
+            },
+        )
 
     @staticmethod
     def normalize_dialogue(dialogue):
@@ -150,9 +159,23 @@ class LLMProvider(LLMProviderBase):
             if value is not None:
                 request_params[key] = value
 
+        # Gateway berbasis WordPress/Ptero AI (wp-json) mengirimkan padding SSE yang tidak kompatibel dengan parser stream SDK;
+        # gunakan stream=False yang jauh lebih stabil dan cepat (<1s).
+        use_stream = not ("ptero.pro" in (self.base_url or "").lower() or "/wp-json/" in (self.base_url or "").lower())
+        request_params["stream"] = use_stream
+
         # Nonaktif
         self._apply_thinking_disabled(request_params)
         self._apply_chat_template_kwargs(request_params)
+
+        if not use_stream:
+            resp = self.client.chat.completions.create(**request_params)
+            content = (resp.choices[0].message.content or "") if getattr(resp, "choices", None) else ""
+            if "<think>" in content and "</think>" in content:
+                content = content.split("</think>")[-1]
+            if content.strip():
+                yield content.strip()
+            return
 
         responses = self.client.chat.completions.create(**request_params)
 
@@ -179,12 +202,14 @@ class LLMProvider(LLMProviderBase):
     def response_with_functions(self, session_id, dialogue, functions=None, **kwargs):
         dialogue = self.normalize_dialogue(dialogue)
 
+        use_stream = not ("ptero.pro" in (self.base_url or "").lower() or "/wp-json/" in (self.base_url or "").lower())
         request_params = {
             "model": self.model_name,
             "messages": dialogue,
-            "stream": True,
-            "tools": functions,
+            "stream": use_stream,
         }
+        if functions and use_stream:
+            request_params["tools"] = functions
 
         optional_params = {
             "max_tokens": kwargs.get("max_tokens", self.max_tokens),
@@ -200,6 +225,17 @@ class LLMProvider(LLMProviderBase):
         # Nonaktif
         self._apply_thinking_disabled(request_params)
         self._apply_chat_template_kwargs(request_params)
+
+        if not use_stream:
+            resp = self.client.chat.completions.create(**request_params)
+            if getattr(resp, "choices", None):
+                msg = resp.choices[0].message
+                content = msg.content or ""
+                if "<think>" in content and "</think>" in content:
+                    content = content.split("</think>")[-1]
+                tool_calls = getattr(msg, "tool_calls", None)
+                yield content.strip(), tool_calls
+            return
 
         stream = self.client.chat.completions.create(**request_params)
 

@@ -5,7 +5,10 @@ import os
 import json
 from typing import Dict, Any, List
 
-from mcp.types import LoggingMessageNotificationParams
+try:
+    from mcp.types import LoggingMessageNotificationParams
+except Exception:
+    LoggingMessageNotificationParams = Any
 
 from config.config_loader import get_project_dir
 from config.logger import setup_logging

@@ -130,18 +130,13 @@ class PromptManager:
         return user_prompt
 
     def _get_current_time_info(self) -> tuple:
-        """AmbilWaktu"""
-        from .current_time import (
-            get_current_date,
-            get_current_weekday,
-            get_current_lunar_date,
-        )
-
-        today_date = get_current_date()
-        today_weekday = get_current_weekday()
-        lunar_date = get_current_lunar_date() + "\n"
-
-        return today_date, today_weekday, lunar_date
+        """Ambil informasi tanggal dan hari saat ini (WIB Indonesia)."""
+        from datetime import datetime, timezone, timedelta
+        hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+        now = datetime.now(timezone(timedelta(hours=7)))
+        today_date = now.strftime("%Y-%m-%d")
+        today_weekday = hari_id[now.weekday()]
+        return today_date, today_weekday, ""
 
     def _get_location_info(self, client_ip: str) -> str:
         """Ambil"""

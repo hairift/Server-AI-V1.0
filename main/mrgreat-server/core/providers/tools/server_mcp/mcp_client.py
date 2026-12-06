@@ -10,14 +10,25 @@ import concurrent.futures
 from contextlib import AsyncExitStack
 from typing import Optional, List, Dict, Any
 
-import httpx2
-from mcp import ClientSession, StdioServerParameters, Implementation
-from mcp.types import PaginatedRequestParams
-from mcp.client.session import SamplingFnT, ElicitationFnT, ListRootsFnT, LoggingFnT, MessageHandlerFnT
-from mcp.client.stdio import stdio_client
-from mcp.client.sse import sse_client
-from mcp.client.streamable_http import streamable_http_client
-from mcp.shared.dispatcher import ProgressFnT  # mcp 2.x: mcp.shared.session 
+import httpx as httpx2
+try:
+    from mcp import ClientSession, StdioServerParameters, Implementation
+    from mcp.types import PaginatedRequestParams
+    from mcp.client.session import SamplingFnT, ElicitationFnT, ListRootsFnT, LoggingFnT, MessageHandlerFnT
+    from mcp.client.stdio import stdio_client
+    from mcp.client.sse import sse_client
+    from mcp.client.streamable_http import streamable_http_client
+    try:
+        from mcp.shared.dispatcher import ProgressFnT
+    except ImportError:
+        try:
+            from mcp.shared.session import ProgressFnT
+        except ImportError:
+            ProgressFnT = Any
+except Exception:
+    ClientSession = StdioServerParameters = Implementation = PaginatedRequestParams = Any
+    SamplingFnT = ElicitationFnT = ListRootsFnT = LoggingFnT = MessageHandlerFnT = ProgressFnT = Any
+    stdio_client = sse_client = streamable_http_client = None
 
 from config.logger import setup_logging
 from core.utils.util import sanitize_tool_name

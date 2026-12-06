@@ -179,16 +179,12 @@ def remove_punctuation_and_length(text):
 
 
 def check_model_key(modelType, modelKey):
-    """ API key . 
-
- modelKey None / : Konsol Web MrGreatKonfigurasi api_key 
- ( LLM ), ``"" in None`` 
- TypeError, Konfigurasi Kesalahan provider . 
- """
-    if not modelKey:
-        return f"KonfigurasiKesalahan: {modelType} API key "
-    if "" in modelKey:
-        return f"KonfigurasiKesalahan: {modelType} API key ,: {modelKey}"
+    """Periksa apakah API key model sudah dikonfigurasi dengan benar."""
+    if not modelKey or not str(modelKey).strip():
+        return f"Konfigurasi salah: API key {modelType} belum diisi"
+    lowered = str(modelKey).strip().lower()
+    if "your_" in lowered or lowered in ("placeholder", "changeme", "sk-your_openai_api_key"):
+        return f"Konfigurasi salah: API key {modelType} masih berupa placeholder: {modelKey}"
     return None
 
 
@@ -610,7 +606,7 @@ def get_vision_url(config: dict) -> str:
  """
     server_config = config["server"]
     vision_explain = server_config.get("vision_explain", "")
-    if "" in vision_explain:
+    if not vision_explain or "your" in vision_explain.lower():
         local_ip = get_local_ip()
         port = int(server_config.get("http_port", 8003))
         vision_explain = f"http://{local_ip}:{port}/mcp/vision/explain"

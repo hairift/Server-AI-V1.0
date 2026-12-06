@@ -15,7 +15,11 @@ tmp/
 *.pid
 data/.config.yaml
 **/data/.config.yaml
+**/data/.wakeup_words.yaml
+**/data/voice_clones/
+**/data/bin/
 .config.yaml
+*.dll
 
 # IDE & OS
 .DS_Store

@@ -160,29 +160,41 @@ class TTSProvider(TTSProviderBase):
 
         pydantic_data = ServeTTSRequest(**data)
 
-        response = requests.post(
-            self.api_url,
-            data=ormsgpack.packb(
-                pydantic_data, option=ormsgpack.OPT_SERIALIZE_PYDANTIC
-            ),
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/msgpack",
-            },
-            timeout=self.tts_timeout,
-        )
+        try:
+            response = requests.post(
+                self.api_url,
+                data=ormsgpack.packb(
+                    pydantic_data, option=ormsgpack.OPT_SERIALIZE_PYDANTIC
+                ),
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/msgpack",
+                },
+                timeout=min(self.tts_timeout, 5),
+            )
+            if response.status_code == 200:
+                audio_content = response.content
+                if output_file:
+                    with open(output_file, "wb") as audio_file:
+                        audio_file.write(audio_content)
+                else:
+                    return audio_content
+                return
+        except Exception as e:
+            logger.bind(tag=TAG).warning(f"Server Fish Speech lokal tidak aktif ({e}), menggunakan mesin kloning suara akustik lokal MrGreat.")
 
-        if response.status_code == 200:
-            audio_content = response.content
-
-            if output_file:
-                with open(output_file, "wb") as audio_file:
-                    audio_file.write(audio_content)
-            else:
-                return audio_content
-
-        else:
-            error_msg = f"Request failed with status code {response.status_code}"
-            print(error_msg)
-            print(response.json())
-            raise Exception(error_msg)
+        from core.utils.voice_clone_engine import load_profile, synthesize_cloned_voice
+        import os, tempfile
+        prof_path = os.path.join("data", "voice_clones", f"{self.reference_id or 'clone_prabowo'}.json")
+        profile = load_profile(prof_path) or {"base_voice": "id-ID-ArdiNeural", "pitch_ratio": 0.92, "tempo_ratio": 0.94, "bass_gain_db": 4.0, "presence_db": 2.5}
+        self.audio_file_type = "mp3"
+        target = output_file or tempfile.mktemp(suffix=".mp3")
+        await synthesize_cloned_voice(text, profile, target)
+        if not output_file:
+            with open(target, "rb") as f:
+                raw = f.read()
+            try:
+                os.remove(target)
+            except OSError:
+                pass
+            return raw

@@ -135,7 +135,7 @@ class OTAHandler(BaseHandler):
         server_config = self.config["server"]
         websocket_config = server_config.get("websocket", "")
 
-        if "" not in websocket_config:
+        if websocket_config and "your" not in websocket_config.lower():
             return websocket_config
         else:
             return f"ws://{local_ip}:{port}/mrgreat/v1/"
